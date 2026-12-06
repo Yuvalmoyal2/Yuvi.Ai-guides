@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 קודים שהופכים את הצ'אט מתלמיד לפרופסור | Yuvi.AI</title>
+<meta name="description" content="8 קודים מוכנים להדבקה, שהופכים תשובות בינוניות לתשובות של פרופסור. דוגמה לכל קוד. עובד בצ'אט ג'יפיטי, בקלוד ובג'מיני.">
+<meta property="og:title" content="8 קודים שהופכים את הצ'אט שלכם מתלמיד לפרופסור">
+<meta property="og:description" content="מוכנים להדבקה, עם דוגמה לכל אחד.">
+<meta property="og:image" content="media/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* Yuvi.AI guide · 8 codes · "the lecture hall": the carousel's world (pastel tiers, green lamps, copper rails, checkered floor).
+   Every code is a lecture: the slide, the code ready to paste, a chat before and after, why it works and one tip. */
+:root{
+  --cream:#FBF3E6; --paper:#FFFBF4; --pink:#F3C3CC; --pink-d:#D98C9B; --mint:#BFE3D3; --mint-d:#6FB59A;
+  --mustard:#E2B44A; --board:#2F5D4A; --board-d:#1E3F32; --copper:#B8794A; --copper-l:#E0A877;
+  --ink:#2A2420; --muted:#7A6A60; --navy:#24324A; --lamp:#3FA66B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Rubik",system-ui,Arial,sans-serif;font-size:17px;line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,textarea{font:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.suez{font-family:"Suez One","Rubik",serif;font-weight:400}
+.progress{position:fixed;top:0;right:0;height:5px;width:0;background:repeating-linear-gradient(90deg,var(--board) 0 14px,var(--mustard) 14px 28px);z-index:70}
+
+/* the hall: pastel balcony tiers behind the hero, a copper rail, a row of green desk lamps */
+.tiers{position:absolute;inset:0 0 auto 0;height:330px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0 60%,var(--cream) 100%),
+  repeating-linear-gradient(180deg,var(--pink) 0 34px,#F7D9DE 34px 40px,var(--mint) 40px 74px,#DCEFE6 74px 80px,#F3DFA8 80px 114px,#F8ECC8 114px 120px)}
+.rail{height:7px;background:linear-gradient(180deg,var(--copper-l),var(--copper));border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.lamps{display:flex;justify-content:space-around;margin:0 4% -2px}
+.lamps i{width:34px;height:15px;border-radius:17px 17px 3px 3px;background:var(--lamp);position:relative;box-shadow:0 10px 26px rgba(255,226,140,.55)}
+.lamps i::after{content:"";position:absolute;left:50%;top:15px;width:3px;height:9px;background:var(--copper);transform:translateX(-50%)}
+
+.hero{position:relative;padding-block:22px 12px}
+.hero>*:not(.tiers){position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:inline-flex;gap:10px;align-items:center;direction:ltr;text-decoration:none;font-weight:800;font-size:19px;color:var(--navy);background:var(--paper);border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+.brand img{width:40px;height:40px;border-radius:50%}
+.badge{font-family:"Suez One",serif;color:var(--board);font-size:15px;background:var(--paper);border:2px solid var(--board);border-radius:999px;padding:2px 14px}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.board{background:var(--board);color:#F4F1E6;border-radius:18px;padding:30px 30px 26px;border:12px solid var(--copper);box-shadow:inset 0 0 0 3px var(--copper-l),0 30px 60px -30px rgba(0,0,0,.6);position:relative}
+.board::after{content:"";position:absolute;inset:0;border-radius:6px;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 60%);pointer-events:none}
+.plate{display:inline-block;background:linear-gradient(180deg,#E8B98A,#B8794A);color:#3A2414;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:4px;padding:2px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.3)}
+h1{font-size:clamp(36px,4.8vw,62px);line-height:1.08;margin:12px 0 14px}
+h1 em{font-style:normal;color:var(--mustard);display:block}
+.lead{font-size:18.5px;color:#DCE7DF;margin:0 0 20px;max-width:540px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--mustard);color:var(--ink);padding:12px 24px;border-radius:999px;text-decoration:none;border:0;font-weight:800;cursor:pointer;transition:transform .2s;box-shadow:0 5px 0 #A8801F}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#F4F1E6;box-shadow:none;border:2px solid rgba(244,241,230,.5)}
+.portrait{margin:0;background:var(--paper);padding:10px 10px 0;border-radius:10px;box-shadow:0 0 0 5px var(--copper),0 30px 50px -26px rgba(0,0,0,.6);transform:rotate(1.5deg)}
+.portrait img{border-radius:5px;width:100%;height:auto}
+.portrait figcaption{text-align:center;font-weight:700;color:var(--muted);font-size:14px;padding:6px 0 8px}
+
+section{padding-block:60px 10px;position:relative}
+.kicker{font-family:"Suez One",serif;font-size:16px;letter-spacing:.04em;color:var(--copper);margin:0 0 2px}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:0 0 14px;color:var(--navy)}
+.sub{color:#4b3f39;max-width:720px;margin:0 0 18px}
+
+/* how it works: a chat box that types the code in by itself */
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 10px 22px -18px rgba(0,0,0,.4)}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--board);color:var(--mustard);font-family:"Suez One",serif;font-size:20px}
+.steps b{display:block;color:var(--navy)}
+.steps span{font-size:15.5px;color:#4b3f39}
+.demo{background:#fff;border-radius:22px;padding:18px;box-shadow:0 26px 50px -30px rgba(0,0,0,.45);border:1px solid #EADFCF}
+.demo-top{display:flex;gap:6px;margin-bottom:14px}.demo-top i{width:11px;height:11px;border-radius:50%;background:#E9DCCB}
+.inputbar{display:flex;gap:10px;align-items:flex-end;background:#F6F1EA;border-radius:18px;padding:12px 14px;min-height:96px}
+.typed{flex:1;font-size:17px;line-height:1.6}
+.typed .q{color:var(--ink)}
+.typed .c{background:#FDE9A8;box-shadow:0 0 0 2px #F3CF5E;border-radius:6px;padding:0 4px;font-weight:700}
+.typed .cur{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-3px;animation:blink .9s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.send{flex:none;width:40px;height:40px;border-radius:50%;background:var(--board);color:#fff;display:grid;place-items:center;font-size:20px}
+.demo small{display:block;color:var(--muted);font-size:14px;margin-top:10px}
+
+/* the eight lectures at a glance */
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini{display:block;text-decoration:none;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 14px 26px -20px rgba(0,0,0,.5);border-top:7px solid var(--cc);transition:transform .25s}
+.mini:hover{transform:translateY(-5px)}
+.mini img{aspect-ratio:3/2;width:100%;height:auto}
+.mini div{padding:10px 12px 12px}
+.mini b{display:flex;align-items:center;gap:8px;font-family:"Suez One",serif;font-weight:400;font-size:21px;color:var(--navy)}
+.mini b i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cc);color:#fff;font-size:15px}
+.mini span{display:block;font-size:14.5px;color:#5a4d46;line-height:1.5}
+
+/* one lecture: the scene on top like a stage, the lesson on a sheet of paper under it */
+.lecture{margin:80px 0 0;scroll-margin-top:20px}
+.scene{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 10px var(--cc),0 34px 60px -34px rgba(0,0,0,.6)}
+.scene img{width:100%;height:auto;aspect-ratio:3/2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.lecture:hover .scene img{transform:scale(1.025)}
+.scene figcaption{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:999px;padding:6px 18px 6px 8px;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
+.scene figcaption .plate{font-size:14px}
+.scene figcaption b{font-family:"Suez One",serif;font-weight:400;font-size:clamp(20px,2.4vw,28px);color:var(--cc);line-height:1.2}
+.lec-body{background:var(--paper);border-radius:0 0 18px 18px;margin:0 18px;padding:24px 26px 22px;box-shadow:0 26px 44px -34px rgba(0,0,0,.5);border-top:6px solid var(--cc)}
+.lec-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.lecture h3{font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0 0 10px;color:var(--navy)}
+.when{display:inline-block;background:color-mix(in srgb,var(--cc) 14%,#fff);border-right:5px solid var(--cc);border-radius:8px;padding:8px 14px;margin:0 0 14px;font-size:16px}
+.when b{color:var(--cc)}
+
+/* the code, ready to paste: a chalkboard with a short/expanded switch */
+.code{background:var(--board);border-radius:16px;color:#F4F1E6;overflow:hidden;box-shadow:inset 0 0 0 3px var(--board-d),0 22px 40px -28px rgba(0,0,0,.7)}
+.code-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 8px;border-bottom:1px dashed rgba(244,241,230,.2)}
+.ctitle{font-family:"Suez One",serif;color:var(--mustard);font-size:16px;white-space:nowrap}
+.tog{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.tog button{border:0;background:none;color:#C9D8CF;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;cursor:pointer}
+.tog button.on{background:var(--cream);color:var(--board)}
+.copy{border:0;background:var(--mustard);color:var(--ink);font-weight:800;font-size:14px;border-radius:999px;padding:7px 18px;cursor:pointer;box-shadow:0 3px 0 #A8801F;transition:transform .15s;white-space:nowrap}
+.copy:active{transform:translateY(2px)}.copy.ok{background:var(--mint);box-shadow:0 3px 0 var(--mint-d)}
+.code pre{margin:0;padding:14px 20px 18px;white-space:pre-wrap;word-break:break-word;font-family:"Rubik",sans-serif;font-size:17.5px;line-height:1.7}
+
+/* before / after: two little chat windows */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:22px 0 0}
+.chat{border-radius:18px;padding:14px;background:#EFE8DD;position:relative}
+.chat.good{background:color-mix(in srgb,var(--cc) 12%,#fff);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cc) 45%,#fff)}
+.chat h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.chat h4::before{content:"";width:10px;height:10px;border-radius:50%;background:#B9A999}
+.chat.good h4{color:var(--cc)}.chat.good h4::before{background:var(--cc)}
+.b{max-width:92%;border-radius:16px;padding:9px 13px;margin:0 0 8px;font-size:15.5px;line-height:1.6;white-space:pre-line;box-shadow:0 2px 6px -4px rgba(0,0,0,.3)}
+.b small{display:block;font-size:12px;font-weight:800;opacity:.6;margin-bottom:2px}
+.b.u{background:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.b.a{background:#F8F4EE;margin-right:auto;border-bottom-left-radius:4px;color:#4f443e}
+.chat.good .b.a{background:#fff;color:var(--ink)}
+.b mark{background:#FDE9A8;box-shadow:0 0 0 2px #F3CF5E;border-radius:4px;padding:0 3px;color:inherit;font-weight:700}
+.chat.bad .b.a{position:relative}
+.chat.bad .verdict,.chat.good .verdict{font-size:13.5px;font-weight:700;margin:2px 4px 0;color:#8a7a70}
+.chat.good .verdict{color:var(--cc)}
+.ex-note{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
+
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0 0}
+.why div{background:var(--paper);border-radius:14px;padding:14px 18px;box-shadow:0 10px 22px -18px rgba(0,0,0,.4)}
+.why b{display:block;font-family:"Suez One",serif;font-weight:400;font-size:18px;color:var(--navy);margin-bottom:2px}
+.why .tip b{color:var(--copper)}
+.why p{margin:0;font-size:16px;color:#4b3f39}
+
+/* cheat sheet */
+.cheat{background:var(--paper);border-radius:20px;padding:10px 20px;box-shadow:0 22px 40px -28px rgba(0,0,0,.5);border:3px solid var(--navy)}
+.cheat-row{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed #D9CBB8;text-decoration:none}
+.cheat-row:last-child{border-bottom:0}
+.cheat-row i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cc);color:#fff;font-family:"Suez One",serif}
+.cheat-row b{font-weight:700;color:var(--ink)}
+.cheat-row span{color:#5a4d46;font-size:15.5px}
+.cheat-row span::before{content:"← ";color:var(--cc);font-weight:800}
+
+/* waitlist */
+.premiere{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:center;background:var(--board);color:#F4F1E6;border-radius:26px;padding:28px 30px;margin:70px 0 0;border:10px solid var(--copper);box-shadow:inset 0 0 0 3px var(--copper-l)}
+.premiere .soon{display:inline-block;background:var(--mustard);color:var(--ink);font-family:"Suez One",serif;font-size:15px;border-radius:999px;padding:2px 14px;margin-bottom:8px}
+.premiere h2{color:#fff;margin-bottom:8px}
+.premiere p{font-size:18px;max-width:600px;margin:0 0 18px;color:#DCE7DF}
+.cap{width:190px;margin:0 auto;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-4deg)}}
+
+footer{text-align:center;color:var(--muted);padding:56px 18px 30px}
+footer .bye{font-family:"Suez One",serif;font-size:clamp(24px,3vw,32px);color:var(--navy);margin:0 0 6px}
+footer a{color:var(--board);font-weight:700}
+.floor{height:70px;background:conic-gradient(var(--navy) 25%,var(--cream) 0 50%,var(--navy) 0 75%,var(--cream) 0) 0 0/36px 36px;opacity:.9;mask:linear-gradient(180deg,transparent,#000 70%)}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.confetti{position:fixed;pointer-events:none;z-index:90;width:9px;height:14px;border-radius:2px}
+
+@media (max-width:860px){
+  .hero-in,.how,.lec-top,.ba,.why,.premiere{grid-template-columns:minmax(0,1fr)}
+  .grid8{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lec-body{margin:0 6px;padding:20px 16px 18px}
+  .scene figcaption{top:10px;right:10px;padding:4px 14px 4px 6px}
+  .portrait{transform:none}
+  .badge{font-size:12.5px;padding:2px 10px}
+  .board{padding:24px 20px 20px;border-width:9px}
+  .premiere{padding:22px 20px;border-width:8px}
+  .code-top{flex-wrap:wrap}
+  .cheat-row{grid-template-columns:40px minmax(0,1fr)}
+  .cheat-row span{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero wrap">
+  <div class="tiers" aria-hidden="true"></div>
+  <div class="topbar">
+    <a class="brand" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener"><img src="media/logo.png" alt="Yuvi.AI"><span>Yuvi.AI</span></a>
+    <span class="badge">ג'יפיטי · קלוד · ג'מיני</span>
+  </div>
+  <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="rail" aria-hidden="true"></div>
+  <div class="hero-in" style="margin-top:22px">
+    <div class="board">
+      <span class="plate">המדריך המלא</span>
+      <h1>8 קודים שהופכים את הצ'אט שלכם<em>מתלמיד לפרופסור</em></h1>
+      <p class="lead">כל הקודים מהקרוסלה, מוכנים להדבקה. לכל קוד: מתי משתמשים בו, דוגמה של לפני ואחרי, וטיפ אחד.</p>
+      <div class="cta-row">
+        <a class="btn" href="#codes">לקודים ←</a>
+        <a class="btn ghost" href="#cheat">לדף לשמירה</a>
+      </div>
+    </div>
+    <figure class="portrait"><img src="media/hero.jpg" alt="יובל ליד שולחן באולם הרצאות, והפרופסור מניח לו יד על הכתף" width="900" height="699"><figcaption>קוד אחד, והצ'אט עובר לצד השני של השולחן</figcaption></figure>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="how">
+    <p class="kicker">לפני שמתחילים</p>
+    <h2>מה זה בעצם קוד?</h2>
+    <div class="how">
+      <ol class="steps reveal">
+        <li><div><b>כותבים את הבקשה כרגיל</b><span>שאלה, משימה, טקסט שרוצים לשפר. כמו תמיד.</span></div></li>
+        <li><div><b>מוסיפים קוד אחד בסוף</b><span>משפט קצר שלא משנה את השאלה, אלא את הדרך שבה הצ'אט חושב עליה.</span></div></li>
+        <li><div><b>שולחים</b><span>בלי הקוד הוא נותן את התשובה הממוצעת. עם הקוד, את התשובה שבאמת חיפשתם.</span></div></li>
+      </ol>
+      <div class="demo reveal" aria-hidden="true">
+        <div class="demo-top"><i></i><i></i><i></i></div>
+        <div class="inputbar"><div class="typed" id="typed"></div><div class="send">↑</div></div>
+        <small>כך זה נראה: השאלה הרגילה, והקוד בסוף.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="codes">
+    <p class="kicker">8 הקודים</p>
+    <h2>כל הקודים במבט אחד</h2>
+    <p class="sub">לוחצים על קוד וקופצים אליו. או גוללים, ועוברים על כולם לפי הסדר.</p>
+    <div class="grid8 reveal"><a class="mini" href="#c1" style="--cc:#1F7A74"><img src="media/critical.jpg" alt="" loading="lazy"><div><b><i>1</i>ביקורתי</b><span>כשצריך ביקורת אמיתית</span></div></a><a class="mini" href="#c2" style="--cc:#C08A12"><img src="media/questions.jpg" alt="" loading="lazy"><div><b><i>2</i>שאלות</b><span>כשהתשובה גנרית מדי</span></div></a><a class="mini" href="#c3" style="--cc:#2D4FA8"><img src="media/bottom-line.jpg" alt="" loading="lazy"><div><b><i>3</i>שורה תחתונה</b><span>כשאין זמן לקרוא</span></div></a><a class="mini" href="#c4" style="--cc:#DE7428"><img src="media/age-5.jpg" alt="" loading="lazy"><div><b><i>4</i>בן 5</b><span>כשלא מבינים כלום</span></div></a><a class="mini" href="#c5" style="--cc:#7B3A7A"><img src="media/feynman.jpg" alt="" loading="lazy"><div><b><i>5</i>להסביר בחזרה</b><span>כשלומדים משהו חדש</span></div></a><a class="mini" href="#c6" style="--cc:#B04A30"><img src="media/other-side.jpg" alt="" loading="lazy"><div><b><i>6</i>הצד השני</b><span>לפני ויכוח</span></div></a><a class="mini" href="#c7" style="--cc:#3A6890"><img src="media/pre-mortem.jpg" alt="" loading="lazy"><div><b><i>7</i>כישלון מראש</b><span>לפני החלטה</span></div></a><a class="mini" href="#c8" style="--cc:#AE2E58"><img src="media/reverse.jpg" alt="" loading="lazy"><div><b><i>8</i>פרומפט הפוך</b><span>כשרוצים לכתוב כמו מישהו</span></div></a></div>
+    
+    <article class="lecture reveal" id="c1" style="--cc:#1F7A74">
+      <figure class="scene"><img src="media/critical.jpg" alt="שני דוכני לימונדה על במה: אצל השכן תור של ילדים, ואצלנו תווית מחיר ענקית ואף אחד" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">1/8</span><b>ביקורתי</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>הצ&#x27;אט מחמיא לכם? זו הבעיה.</h3>
+            <p class="when"><b>מתי:</b> כשצריך ביקורת אמיתית: תוכנית עסקית, פוסט, הצעת מחיר, קורות חיים.</p>
+          </div>
+          <div class="code" data-short="תהיה ביקורתי, לא נחמד." data-full="תהיה ביקורתי, לא נחמד. תמצא את 3 החולשות הכי גדולות, תדרג אותן מהחמורה לקלה, ולכל אחת תציע תיקון אחד. בלי מחמאות.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">תהיה ביקורתי, לא נחמד. תמצא את 3 החולשות הכי גדולות, תדרג אותן מהחמורה לקלה, ולכל אחת תציע תיקון אחד. בלי מחמאות.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>מה דעתך על התוכנית העסקית שלי?</div><div class="b a"><small>הצ'אט</small>רעיון מצוין, יש לו הרבה פוטנציאל! הקהל ברור והמודל נשמע הגיוני. כמה הצעות קטנות לשיפור...</div><p class="verdict">נחמד לשמוע. לא עוזר לכם להחליט כלום.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>מה דעתך על התוכנית העסקית שלי? <mark>תהיה ביקורתי, לא נחמד.</mark></div><div class="b a"><small>הצ'אט</small>1. המחיר גבוה מדי: 400 ש״ח, כשהמתחרים ב-250, ולא כתוב למה אתם שווים יותר.
+2. אין לכם יתרון: כל מה שכתוב כאן, גם המתחרים מציעים.
+3. אין תוכנית שיווק: איך הלקוח הראשון שומע עליכם?</div><p class="verdict">עכשיו יש לכם 3 דברים לתקן, לפי הסדר.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>כברירת מחדל הצ&#x27;אט נוטה להסכים איתכם ולהחמיא. הקוד נותן לו רשות להגיד את מה שחבר טוב היה אומר.</p></div>
+          <div class="tip"><b>טיפ</b><p>רוצים עוד יותר קשוח? תוסיפו: &quot;תענה כמו משקיע שמחפש סיבה להגיד לא&quot;.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c2" style="--cc:#C08A12">
+      <figure class="scene"><img src="media/questions.jpg" alt="חייט מודד לקוחה לפני שהוא גוזר, ולידו מתלה של ז&#x27;קטים אפורים זהים" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">2/8</span><b>שאלות</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>תשובה גנרית? כי הוא לא מכיר אתכם.</h3>
+            <p class="when"><b>מתי:</b> כשהתשובה תלויה בכם: פוסט, תוכנית אימונים, מתנה, תפריט, החלטה אישית.</p>
+          </div>
+          <div class="code" data-short="לפני שאתה עונה, שאל אותי 3 שאלות." data-full="לפני שאתה עונה, שאל אותי 3 שאלות שיעזרו לך להבין את המצב שלי. חכה לתשובות שלי, ורק אז תענה.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">לפני שאתה עונה, שאל אותי 3 שאלות שיעזרו לך להבין את המצב שלי. חכה לתשובות שלי, ורק אז תענה.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>תכתוב לי פוסט ללינקדאין</div><div class="b a"><small>הצ'אט</small>בעולם של היום, חשוב יותר מתמיד להשקיע בצמיחה מקצועית. הנה 5 תובנות שלמדתי השנה...</div><p class="verdict">פוסט שמתאים לכל אחד, ולכן לא לכם.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>תכתוב לי פוסט ללינקדאין. <mark>לפני שאתה עונה, שאל אותי 3 שאלות.</mark></div><div class="b a"><small>הצ'אט</small>בשמחה. 3 שאלות קודם:
+1. על מה הפוסט, ולמי הוא מיועד?
+2. מה אתם רוצים שיקרה אחרי שיקראו אותו?
+3. איך אתם נשמעים: רציני, אישי או עם הומור?</div><p class="verdict">אחרי שעניתם, הוא כותב פוסט שנשמע כמוכם.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>חסר לו הקשר שרק לכם יש. בלי הקשר, הוא ממלא את החסר בממוצע של כולם.</p></div>
+          <div class="tip"><b>טיפ</b><p>תכתבו &quot;חכה לתשובות שלי&quot;. אחרת יש צ&#x27;אטים ששואלים, ועונים לבד באותה הודעה.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c3" style="--cc:#2D4FA8">
+      <figure class="scene"><img src="media/bottom-line.jpg" alt="מכונה פולטת מגילת נייר אינסופית, ונער שליחויות מגיש כרטיס אחד על מגש" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">3/8</span><b>שורה תחתונה</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>שאלתם שאלה. קיבלתם חיבור.</h3>
+            <p class="when"><b>מתי:</b> כשאין זמן לקרוא, ובכל שאלה של כן או לא, זה או זה.</p>
+          </div>
+          <div class="code" data-short="תתחיל מהשורה התחתונה." data-full="תתחיל מהשורה התחתונה: התשובה במשפט אחד. אחר כך עד 3 נקודות קצרות שמסבירות למה. בלי הקדמות.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">תתחיל מהשורה התחתונה: התשובה במשפט אחד. אחר כך עד 3 נקודות קצרות שמסבירות למה. בלי הקדמות.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>כדאי לי לעבור לאייפון?</div><div class="b a"><small>הצ'אט</small>שאלה מצוינת! יש כמה שיקולים חשובים. מצד אחד, לאייפון יש יתרונות כמו... מצד שני... בסופו של דבר, זה תלוי בצרכים שלכם.</div><p class="verdict">שלוש פסקאות, ובסוף &quot;זה תלוי&quot;.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>כדאי לי לעבור לאייפון? <mark>תתחיל מהשורה התחתונה.</mark></div><div class="b a"><small>הצ'אט</small>כן, אם המצלמה חשובה לכם. הנה למה:
+1. המצלמה עקבית יותר, במיוחד בווידאו.
+2. אם יש לכם מק או אייפד, הכל עובר ביניהם לבד.
+3. אבל אם אתם אוהבים להתאים את הטלפון אישית, תישארו.</div><p class="verdict">התשובה בשורה הראשונה. הפירוט רק אם צריך.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>בלי הוראה, הוא פותח בהקדמה ומסיים ב&quot;זה תלוי&quot;. הקוד מכריח אותו להתחייב לתשובה.</p></div>
+          <div class="tip"><b>טיפ</b><p>מושלם מהטלפון, כשאין כוח לגלול. אפשר גם: &quot;תענה במשפט אחד&quot;.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c4" style="--cc:#DE7428">
+      <figure class="scene"><img src="media/age-5.jpg" alt="ילד קטן אוכל גלידה ומתלכלך, ליד עגלת גלידה ורודה" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">4/8</span><b>בן 5</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>לא הבנתם? זה לא אתם, זה ההסבר.</h3>
+            <p class="when"><b>מתי:</b> כשנושא נשמע מסובך: מונח כלכלי, מכתב מעורך דין, מאמר מקצועי, שיעורי בית של הילדים.</p>
+          </div>
+          <div class="code" data-short="תסביר לי כאילו אני בן 5." data-full="תסביר לי כאילו אני בן 5: מילים פשוטות, דימוי אחד מהחיים, ובלי מונחים מקצועיים. בסוף, משפט אחד שמחבר את זה לחיים שלי.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">תסביר לי כאילו אני בן 5: מילים פשוטות, דימוי אחד מהחיים, ובלי מונחים מקצועיים. בסוף, משפט אחד שמחבר את זה לחיים שלי.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>מה זה אינפלציה?</div><div class="b a"><small>הצ'אט</small>אינפלציה היא עלייה מתמשכת ברמת המחירים הכללית במשק, הנמדדת בדרך כלל באמצעות מדד המחירים לצרכן...</div><p class="verdict">נכון. ואתם עדיין לא מבינים.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>מה זה אינפלציה? <mark>תסביר לי כאילו אני בן 5.</mark></div><div class="b a"><small>הצ'אט</small>פעם גלידה עלתה 10 שקל. היום אותה גלידה עולה 12.
+הכסף בכיס לא השתנה, אבל הוא קונה פחות.
+זו אינפלציה: כל שנה הכסף &quot;מתכווץ&quot; קצת.</div><p class="verdict">דימוי אחד, והרעיון נכנס לראש.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>קודם מבינים את הרעיון, ורק אחר כך למונחים יש על מה להיתלות. אחרי שהבנתם, אפשר להעמיק.</p></div>
+          <div class="tip"><b>טיפ</b><p>הבנתם? תכתבו: &quot;עכשיו תסביר כאילו אני בן 15&quot;. ככה מעמיקים בשלבים.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c5" style="--cc:#7B3A7A">
+      <figure class="scene"><img src="media/feynman.jpg" alt="ילדה מסבירה מול לוח גיר לשורה של דובונים, וספר פתוח בצד" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">5/8</span><b>להסביר בחזרה</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>רוצים ללמוד מהר? תלמדו אותו.</h3>
+            <p class="when"><b>מתי:</b> כשלומדים משהו חדש: לפני מבחן, ראיון עבודה, או פגישה עם לקוח בתחום שאתם לא מכירים.</p>
+          </div>
+          <div class="code" data-short="תסביר לי, ואז תבקש שאסביר לך בחזרה." data-full="תסביר לי בקצרה, ואז תבקש שאסביר לך בחזרה במילים שלי. תתקן אותי איפה שטעיתי או דילגתי, ותשאל שאלה אחת שבודקת שבאמת הבנתי.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">תסביר לי בקצרה, ואז תבקש שאסביר לך בחזרה במילים שלי. תתקן אותי איפה שטעיתי או דילגתי, ותשאל שאלה אחת שבודקת שבאמת הבנתי.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>מה זה ריבית דריבית?</div><div class="b a"><small>הצ'אט</small>ריבית דריבית היא ריבית שמחושבת על הקרן ועל הריבית שנצברה... (וממשיכים לקרוא, ומרגישים שהבנתם)</div><p class="verdict">קראתם. לא בטוח שתזכרו מחר.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>מה זה ריבית דריבית? <mark>תסביר לי, ואז תבקש שאסביר לך בחזרה.</mark></div><div class="b a"><small>הצ'אט</small>(הסבר קצר...) עכשיו תורכם: תסבירו לי במילים שלכם.</div><div class="b u"><small>אתם</small>זה כשהבנק נותן לי ריבית על הכסף כל שנה.</div><div class="b a"><small>הצ'אט</small>כמעט! שכחתם את העיקר: גם הריבית עצמה צוברת ריבית. לכן הסכום גדל מהר יותר ככל שעובר זמן.</div><p class="verdict">אתם מסבירים, והוא מראה בדיוק איפה טעיתם.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>מבינים באמת רק כשמסבירים במילים שלכם. כשהוא מתקן אתכם, רואים בדיוק מה עוד לא הבנתם.</p></div>
+          <div class="tip"><b>טיפ</b><p>תבקשו בסוף: &quot;תכין לי 3 שאלות מבחן על זה&quot;. ככה בודקים שזה נשאר.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c6" style="--cc:#B04A30">
+      <figure class="scene"><img src="media/other-side.jpg" alt="גבר מתאמן מול מראה, ובמראה עומד הבוס שלו עם ידיים שלובות" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">6/8</span><b>הצד השני</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>לפני הוויכוח, תנו לו לנצח אתכם.</h3>
+            <p class="when"><b>מתי:</b> לפני שיחה חשובה: בקשת העלאה, משא ומתן, פגישה עם לקוח, או ויכוח בבית.</p>
+          </div>
+          <div class="code" data-short="מה הטיעון הכי חזק נגדי?" data-full="מה הטיעון הכי חזק נגדי? תציג אותו כמו שהצד השני היה מציג אותו, במיטבו. אחר כך תעזור לי לנסח תשובה אליו.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">מה הטיעון הכי חזק נגדי? תציג אותו כמו שהצד השני היה מציג אותו, במיטבו. אחר כך תעזור לי לנסח תשובה אליו.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>אני רוצה לבקש העלאה בשכר</div><div class="b a"><small>הצ'אט</small>רעיון מעולה! הנה 5 טיפים לשיחה מוצלחת: 1. תבחרו זמן טוב. 2. תגיעו מוכנים...</div><p class="verdict">טיפים כלליים. מה תעשו כשהבוס יגיד לא?</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>אני רוצה לבקש העלאה בשכר. <mark>מה הטיעון הכי חזק נגדי?</mark></div><div class="b a"><small>הצ'אט</small>הבוס יגיד: &quot;התקציב לשנה הזו כבר נסגר&quot;.
+תשובה אפשרית: &quot;אני מבין. אפשר לקבוע עכשיו את ההעלאה, ושתיכנס לתוקף ברבעון הבא?&quot;</div><p class="verdict">יש לכם תשובה מוכנה, עוד לפני הפגישה.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>קל לשכנע את עצמכם, קשה לשכנע אחרים. הקוד נותן לכם לשמוע את הצד השני לפני שהוא יושב מולכם.</p></div>
+          <div class="tip"><b>טיפ</b><p>אחרי שקיבלתם את הטיעון, תכתבו: &quot;עכשיו תשחק את הבוס, ואני אנסה לשכנע אותך&quot;.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c7" style="--cc:#3A6890">
+      <figure class="scene"><img src="media/pre-mortem.jpg" alt="כדור בדולח שמראה אולם עם ארבעה אנשים בלבד, ולידו שעון חול וחבילת דפים" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">7/8</span><b>כישלון מראש</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>הכישלון הכי זול? זה שבדמיון.</h3>
+            <p class="when"><b>מתי:</b> לפני החלטה או פרויקט: השקה, אירוע, מעבר עבודה, טיול גדול.</p>
+          </div>
+          <div class="code" data-short="דמיין שזה נכשל. למה?" data-full="דמיין שעברו 3 חודשים וזה נכשל לגמרי. מה 5 הסיבות הכי סבירות? לכל סיבה: סימן אזהרה מוקדם, ומה עושים כבר עכשיו כדי למנוע אותה.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">דמיין שעברו 3 חודשים וזה נכשל לגמרי. מה 5 הסיבות הכי סבירות? לכל סיבה: סימן אזהרה מוקדם, ומה עושים כבר עכשיו כדי למנוע אותה.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>אני פותח סדנה בחודש הבא</div><div class="b a"><small>הצ'אט</small>איזה כיף! הנה תוכנית לסדנה מוצלחת: תבחרו נושא, תקבעו תאריך, תפרסמו ברשתות...</div><p class="verdict">תוכנית אופטימית. אף מילה על מה יכול להשתבש.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>אני פותח סדנה בחודש הבא. <mark>דמיין שזה נכשל. למה?</mark></div><div class="b a"><small>הצ'אט</small>נרשמו 4 אנשים. למה?
+1. הפרסום התחיל מאוחר מדי: שבועיים לא מספיקים כדי שאנשים יפנו ערב.
+2. המחיר הופיע לפני שהבינו מה מקבלים.
+3. התאריך נפל על שבוע של חגים.</div><p class="verdict">הסיכונים עולים עכשיו, כשעוד אפשר לתקן.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>אחרי שנכשלים, כבר מאוחר מדי לשאול. כשמדמיינים כישלון שכבר קרה, קל יותר לראות את הסיבות.</p></div>
+          <div class="tip"><b>טיפ</b><p>תבקשו לדרג את הסיבות מהסבירה ביותר, ותתחילו לטפל בראשונה כבר היום.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="lecture reveal" id="c8" style="--cc:#AE2E58">
+      <figure class="scene"><img src="media/reverse.jpg" alt="קונדיטור מפרק פרוסת עוגה לשכבות, ולידו העוגה השלמה" loading="lazy" width="1200" height="800">
+        <figcaption><span class="plate">8/8</span><b>פרומפט הפוך</b></figcaption></figure>
+      <div class="lec-body">
+        <div class="lec-top">
+          <div>
+            <h3>ראיתם טקסט מושלם? תגנבו את המתכון.</h3>
+            <p class="when"><b>מתי:</b> כשרוצים לכתוב כמו מישהו: ניוזלטר שאהבתם, פוסט שהצליח, מייל שעבד, תיאור מוצר טוב.</p>
+          </div>
+          <div class="code" data-short="איזה פרומפט היה כותב את הטקסט הזה?" data-full="איזה פרומפט היה כותב את הטקסט הזה? תפרק את הטון, המבנה, האורך והקהל, ותכתוב פרומפט שאוכל להשתמש בו כדי לכתוב טקסטים דומים על נושאים אחרים.">
+          <div class="code-top"><span class="ctitle">הקוד, מוכן להדבקה</span>
+            <div class="tog"><button type="button" data-v="short">קצר</button><button type="button" class="on" data-v="full">מורחב</button></div>
+            <button class="copy" type="button">העתקה</button></div>
+          <pre dir="rtl">איזה פרומפט היה כותב את הטקסט הזה? תפרק את הטון, המבנה, האורך והקהל, ותכתוב פרומפט שאוכל להשתמש בו כדי לכתוב טקסטים דומים על נושאים אחרים.</pre>
+        </div>
+        </div>
+        <div class="ba">
+          <div class="chat bad"><h4>בלי הקוד</h4><div class="b u"><small>אתם</small>תכתוב לי ניוזלטר</div><div class="b a"><small>הצ'אט</small>שלום לכולם! השבוע רצינו לשתף אתכם בכמה עדכונים מעניינים...</div><p class="verdict">ניוזלטר. לא הניוזלטר שאהבתם.</p></div>
+          <div class="chat good"><h4>עם הקוד</h4><div class="b u"><small>אתם</small>(מדביקים ניוזלטר שאהבתם)
+<mark>איזה פרומפט היה כותב את הטקסט הזה?</mark></div><div class="b a"><small>הצ'אט</small>&quot;כתוב ניוזלטר שבועי בגוף ראשון, בטון אישי וקליל. פתח בסיפור קטן מהשבוע, עבור לתובנה אחת, ותן 3 טיפים קצרים עם דוגמה לכל אחד. עד 300 מילים. סיים בשאלה אחת לקוראים.&quot;</div><p class="verdict">מתכון שאפשר להשתמש בו שוב ושוב.</p></div>
+        </div>
+        <p class="ex-note">התשובות כאן מקוצרות, להמחשה. אצלכם הן יהיו ארוכות יותר.</p>
+        <div class="why">
+          <div><b>למה זה עובד</b><p>במקום לנחש איך כותבים פרומפט טוב, לומדים אותו מתוצאה שכבר אהבתם.</p></div>
+          <div class="tip"><b>טיפ</b><p>שמרו את הפרומפט שקיבלתם בפתק, ובכל פעם תחליפו בו רק את הנושא.</p></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap" id="cheat">
+    <p class="kicker">שמרו את זה</p>
+    <h2>הדף לשמירה: איזה קוד מתי</h2>
+    <p class="sub">צלמו את הטבלה הזו מסך, והיא תחכה לכם בגלריה בפעם הבאה שהתשובה לא מספיק טובה.</p>
+    <div class="cheat reveal"><a class="cheat-row" href="#c1" style="--cc:#1F7A74"><i>1</i><b>"תהיה ביקורתי, לא נחמד"</b><span>כשצריך ביקורת אמיתית</span></a><a class="cheat-row" href="#c2" style="--cc:#C08A12"><i>2</i><b>"לפני שאתה עונה, שאל אותי 3 שאלות"</b><span>כשהתשובה גנרית מדי</span></a><a class="cheat-row" href="#c3" style="--cc:#2D4FA8"><i>3</i><b>"תתחיל מהשורה התחתונה"</b><span>כשאין זמן לקרוא</span></a><a class="cheat-row" href="#c4" style="--cc:#DE7428"><i>4</i><b>"תסביר לי כאילו אני בן 5"</b><span>כשלא מבינים כלום</span></a><a class="cheat-row" href="#c5" style="--cc:#7B3A7A"><i>5</i><b>"תסביר לי, ואז תבקש שאסביר לך בחזרה"</b><span>כשלומדים משהו חדש</span></a><a class="cheat-row" href="#c6" style="--cc:#B04A30"><i>6</i><b>"מה הטיעון הכי חזק נגדי?"</b><span>לפני ויכוח</span></a><a class="cheat-row" href="#c7" style="--cc:#3A6890"><i>7</i><b>"דמיין שזה נכשל. למה?"</b><span>לפני החלטה</span></a><a class="cheat-row" href="#c8" style="--cc:#AE2E58"><i>8</i><b>"איזה פרומפט היה כותב את הטקסט הזה?"</b><span>כשרוצים לכתוב כמו מישהו</span></a></div>
+
+    <div class="premiere reveal" id="waitlist">
+      <div>
+        <span class="soon">בקרוב</span>
+        <h2>סדנת AI מקיפה</h2>
+        <p>אני בונה סדנה שמלמדת ליצור תמונות וסרטונים עם AI, מהרעיון ועד התוצאה.<br>רוצים לשמוע עליה ראשונים? השאירו פרטים, ואעדכן אתכם כשהיא נפתחת.</p>
+        <a class="btn" href="https://yuvalmoyal2.github.io/Yuvi.Ai-guides/waitlist/?src=professor" target="_blank" rel="noopener">אני רוצה לשמוע ראשון ←</a>
+      </div>
+      <img class="cap" src="media/cap.png" alt="" aria-hidden="true" width="380" height="380" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="bye">שמרו את המדריך, ושלחו אותו למי שאומר שהצ'אט לא עוזר לו.</p>
+  <p>איזה קוד הכי עבד לכם? ספרו לי ב-<a href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener" class="ltr">@yuvi.ai1</a></p>
+</footer>
+<div class="floor" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var bar = document.getElementById('progress');
+  addEventListener('scroll', function(){ var h = document.documentElement; bar.style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight)) + '%'; }, {passive:true});
+
+  // the demo: types a question, then the code lands in a highlight, then starts over with the next code
+  var demos = [["מה דעתך על התוכנית העסקית שלי?", "תהיה ביקורתי, לא נחמד."], ["כדאי לי לעבור לאייפון?", "תתחיל מהשורה התחתונה."], ["מה זה אינפלציה?", "תסביר לי כאילו אני בן 5."], ["אני פותח סדנה בחודש הבא.", "דמיין שזה נכשל. למה?"]], typed = document.getElementById('typed'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(q, c, n){ typed.innerHTML = '<span class="q"></span> <span class="c"></span><span class="cur"></span>';
+    typed.querySelector('.q').textContent = q.slice(0, Math.min(n, q.length));
+    typed.querySelector('.c').textContent = n > q.length ? c.slice(0, n - q.length) : '';
+    if (n <= q.length) typed.querySelector('.c').style.display = 'none'; }
+  function play(i){ var d = demos[i % demos.length], total = d[0].length + d[1].length, n = 0;
+    if (still){ show(d[0], d[1], total); return; }
+    (function step(){ show(d[0], d[1], n); if (n++ < total) setTimeout(step, n > d[0].length ? 45 : 28); else setTimeout(function(){ play(i + 1); }, 2600); })(); }
+  play(0);
+
+  // short / expanded switch on every code
+  document.querySelectorAll('.code[data-short]').forEach(function(p){
+    var pre = p.querySelector('pre');
+    p.querySelectorAll('.tog button').forEach(function(b){ b.addEventListener('click', function(){
+      p.querySelectorAll('.tog button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      pre.textContent = p.getAttribute('data-' + b.getAttribute('data-v')); }); });
+  });
+
+  // copy + a little chalk-coloured confetti
+  var colors = ['#2F5D4A', '#E2B44A', '#F3C3CC', '#BFE3D3', '#B8794A'];
+  function confetti(x, y0){ if (still) return;
+    for (var i = 0; i < 18; i++){ var c = document.createElement('i'); c.className = 'confetti'; c.style.background = colors[i % 5];
+      c.style.left = x + 'px'; c.style.top = y0 + 'px'; document.body.appendChild(c);
+      var dx = (Math.random() - .5) * 220, dy = -80 - Math.random() * 140, r = Math.random() * 540;
+      c.animate([{transform:'translate(0,0) rotate(0)', opacity:1}, {transform:'translate(' + dx + 'px,' + (dy + 260) + 'px) rotate(' + r + 'deg)', opacity:0}], {duration:1100 + Math.random() * 500, easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish = (function(el){ return function(){ el.remove(); }; })(c); } }
+  function wire(b, getText){
+    b.addEventListener('click', function(){
+      var t = getText(); if (!t) return;
+      var done = function(){ b.textContent = 'הועתק ✓'; b.classList.add('ok'); var r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top);
+        setTimeout(function(){ b.textContent = 'העתקה'; b.classList.remove('ok'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){}); else done();
+    });
+  }
+  document.querySelectorAll('.code .copy').forEach(function(b){ wire(b, function(){ return b.closest('.code').querySelector('pre').innerText; }); });
+})();
+</script>
+</body>
+</html>
