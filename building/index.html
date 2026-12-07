@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרומפט אחד, וכל בניין נבנה מאפס | Yuvi.AI</title>
+<meta name="description" content="הפרומפט מהריל, מוכן להדבקה: מעלים תמונה של בניין ל-Seedance 2.5, והוא נבנה מאפס עד שהוא נראה בדיוק כמו בתמונה.">
+<meta name="theme-color" content="#1287EA">
+<meta property="og:title" content="פרומפט אחד, וכל בניין נבנה מאפס">
+<meta property="og:description" content="תמונה אחת של בניין, הפרומפט המלא, ו-Seedance 2.5.">
+<meta property="og:image" content="media/sky.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Yuvi.AI guide · building prompt. A sunny building site: blue sky, white city, crane yellow as the accent,
+   navy ink. One font family (Heebo) in several weights. */
+:root{
+  --sky:#1287EA; --sky-d:#0B63B5; --sky-l:#E6F2FD;
+  --yellow:#FFC72C; --yellow-d:#E3A600; --yellow-l:#FFF3CC;
+  --ink:#0E2A47; --ink-2:#1B3B5E; --body:#3E5168; --muted:#6B7C8F;
+  --bg:#F6F9FC; --card:#FFFFFF; --line:#E3EAF2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo",system-ui,Arial,sans-serif;font-size:17.5px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:900;letter-spacing:-.015em;margin:0;line-height:1.08}
+.progress{position:fixed;top:0;right:0;height:4px;width:0;background:var(--yellow);z-index:70}
+
+/* hero: the sky over a city being built; the picture sits at the bottom, solid sky above it */
+.hero{--imgw:max(100vw,1180px);position:relative;color:#fff;
+  background:var(--sky) url(media/sky.jpg) center bottom/var(--imgw) auto no-repeat;
+  padding-bottom:calc(var(--imgw) * .667 * .5)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.brand{display:inline-flex;gap:10px;align-items:center;direction:ltr;text-decoration:none;font-weight:800;font-size:17px;color:var(--ink);background:#fff;border-radius:999px;padding:4px 16px 4px 4px;box-shadow:0 6px 18px -8px rgba(5,40,80,.45)}
+.brand img{width:36px;height:36px;border-radius:50%}
+.badge{direction:ltr;unicode-bidi:isolate;font-size:14px;font-weight:800;color:var(--ink);background:var(--yellow);border-radius:999px;padding:5px 16px;box-shadow:0 6px 18px -8px rgba(5,40,80,.45)}
+.hero-in{max-width:640px;padding-top:44px}
+.eyebrow{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;margin:0 0 18px;backdrop-filter:blur(4px)}
+h1{font-size:clamp(44px,6.4vw,86px);text-shadow:0 2px 24px rgba(4,50,100,.25)}
+h1 span{display:inline-block;color:var(--ink);background:var(--yellow);padding:0 .18em .04em;margin-top:.08em;border-radius:.12em;transform:rotate(-1.5deg);box-shadow:0 10px 30px -12px rgba(4,40,80,.6);text-shadow:none}
+.lead{font-size:20px;line-height:1.6;color:rgba(255,255,255,.95);margin:26px 0 30px;max-width:560px;font-weight:500;text-shadow:0 1px 12px rgba(4,50,100,.3)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);padding:14px 28px;border-radius:14px;text-decoration:none;border:0;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 5px 0 var(--yellow-d),0 14px 30px -12px rgba(4,40,80,.5);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--yellow-d),0 18px 34px -12px rgba(4,40,80,.5)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--yellow-d)}
+.btn.ghost{background:#fff;box-shadow:0 5px 0 #C9D9EA,0 14px 30px -12px rgba(4,40,80,.4)}
+
+/* the moving construction tape */
+.tape-wrap{position:relative;z-index:3;overflow:hidden;margin-top:-56px;padding-block:26px}
+.tape{position:relative;margin-inline:-20px;background:var(--yellow);color:var(--ink);transform:rotate(-1.6deg);box-shadow:0 14px 30px -18px rgba(4,40,80,.6);overflow:hidden;border-block:5px solid transparent;
+  border-image:repeating-linear-gradient(-45deg,var(--ink) 0 12px,var(--yellow) 12px 24px) 5}
+.tape-row{display:flex;width:max-content;animation:roll 38s linear infinite}
+.tape span{font-weight:900;font-size:19px;padding:10px 0;white-space:nowrap}
+.tape i{display:inline-block;width:9px;height:9px;background:var(--ink);transform:rotate(45deg);margin:0 22px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(50%)}}
+
+/* sections */
+section{padding-block:96px 0}
+.head{margin-bottom:38px;max-width:700px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--sky-d);font-size:15px;font-weight:800;margin:0 0 10px}
+.kicker::before{content:"";width:12px;height:12px;background:var(--yellow);border-radius:3px;transform:rotate(45deg)}
+h2{font-size:clamp(32px,4.4vw,52px);color:var(--ink)}
+.sub{color:var(--body);margin:12px 0 0;font-size:18px}
+
+/* the take */
+.take{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:56px;align-items:center}
+.take .sub{max-width:520px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none;max-width:540px}
+.specs li{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px var(--line),0 12px 24px -20px rgba(14,42,71,.5);font-size:14px;color:var(--muted);line-height:1.45}
+.specs b{display:block;color:var(--ink);font-weight:800;font-size:17px;margin-bottom:2px;white-space:nowrap}
+.device{position:relative;justify-self:center;width:min(320px,100%);margin:0;isolation:isolate}
+.device::before{content:"";position:absolute;inset:-30px -40px 30px;border-radius:40px;background:radial-gradient(circle at 50% 40%,var(--yellow-l),transparent 70%);z-index:-1}
+.device .screen{border-radius:30px;padding:9px;background:var(--ink);box-shadow:0 40px 70px -35px rgba(14,42,71,.75)}
+.device video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000}
+.device figcaption{position:absolute;top:22px;right:-18px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;border-radius:10px;padding:4px 12px;transform:rotate(4deg);box-shadow:0 10px 20px -10px rgba(14,42,71,.6)}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--card);border-radius:20px;padding:22px 20px 24px;box-shadow:0 0 0 1px var(--line),0 18px 34px -26px rgba(14,42,71,.55);transition:transform .25s}
+.steps li:hover{transform:translateY(-4px)}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:22px;margin-bottom:16px;box-shadow:0 4px 0 var(--yellow-d)}
+.steps b{display:block;font-size:19px;font-weight:800;color:var(--ink);margin-bottom:6px;line-height:1.35}
+.steps span{display:block;font-size:15.5px;color:var(--body);line-height:1.6}
+code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.9em;font-weight:700;color:var(--sky-d);background:var(--sky-l);border-radius:6px;padding:1px 6px}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:860px;margin-inline:auto}
+.result{margin:0;background:var(--card);border-radius:26px;padding:12px;box-shadow:0 0 0 1px var(--line),0 30px 50px -36px rgba(14,42,71,.6)}
+.pair{position:relative;border-radius:18px;overflow:hidden;background:#000}
+.pair video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.ref{position:absolute;left:12px;bottom:12px;width:31%;margin:0}
+.ref img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 3px #fff,0 16px 28px -12px rgba(0,0,0,.75)}
+.ref span{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:0 10px;line-height:1.8;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.result figcaption{padding:16px 10px 8px}
+.result h3{font-size:24px;font-weight:800}
+.result p{margin:4px 0 0;font-size:15.5px;color:var(--body)}
+
+/* the prompt */
+.prompt{background:var(--ink);color:#DCE6F0;border-radius:24px;overflow:clip;box-shadow:0 40px 70px -40px rgba(14,42,71,.8)}
+.p-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:#13345A;border-bottom:4px solid transparent;
+  border-image:repeating-linear-gradient(-45deg,var(--yellow) 0 10px,var(--ink) 10px 20px) 4}
+.p-title{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:15px;color:#fff;font-weight:700}
+.p-meta{color:#9EB3C8;font-size:14px}
+.copy{border:0;background:var(--yellow);color:var(--ink);font-weight:800;font-size:16px;border-radius:12px;padding:10px 24px;cursor:pointer;box-shadow:0 4px 0 var(--yellow-d);transition:transform .12s,box-shadow .12s;white-space:nowrap;min-width:116px}
+.copy:active{transform:translateY(3px);box-shadow:0 1px 0 var(--yellow-d)}
+.copy.ok{background:#5BD69E;box-shadow:0 4px 0 #2FA872}
+.p-note{margin:0;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.08);color:#C3D2E0;font-size:15.5px}
+.p-note code{background:rgba(255,199,44,.14);color:var(--yellow)}
+.prompt pre{direction:ltr;text-align:left;margin:0;padding:22px 24px 26px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:14px;line-height:1.7;max-height:440px;overflow:hidden}
+.prompt:not(.open) pre{mask:linear-gradient(180deg,#000 70%,transparent)}
+.prompt.open pre{max-height:none}
+.prompt pre .h{color:var(--yellow);font-weight:700}
+.prompt pre .at{color:#6FD3FF;font-weight:700}
+.more{display:block;width:100%;border:0;border-top:1px solid rgba(255,255,255,.08);background:transparent;color:var(--yellow);font-weight:800;padding:15px;cursor:pointer}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tip{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 0 0 1px var(--line),0 18px 34px -26px rgba(14,42,71,.55);border-top:5px solid var(--sky)}
+.tip b{display:block;font-weight:800;font-size:20px;color:var(--ink);margin-bottom:6px;line-height:1.3}
+.tip p{margin:0;font-size:15.5px;color:var(--body)}
+
+/* waitlist */
+.premiere{position:relative;overflow:hidden;margin-top:96px;border-radius:28px;padding:44px 44px 52px;background:var(--yellow);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;box-shadow:0 30px 60px -36px rgba(14,42,71,.6)}
+.premiere::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--yellow) 14px 28px)}
+.premiere .soon{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:800;font-size:14px;border-radius:999px;padding:2px 14px}
+.premiere h2{font-size:clamp(30px,3.6vw,44px);margin:12px 0 8px}
+.premiere p{font-size:17.5px;max-width:560px;margin:0;color:var(--ink-2);font-weight:500}
+.premiere .btn{background:var(--ink);color:#fff;box-shadow:0 5px 0 #06182B,0 14px 30px -12px rgba(4,40,80,.5)}
+
+/* footer: back to the skyline */
+footer{text-align:center;padding:96px 20px 0;color:var(--body)}
+footer .bye{font-weight:900;font-size:clamp(28px,3.4vw,40px);color:var(--ink);margin:0 0 6px;line-height:1.2}
+footer p{margin:0}
+footer a{color:var(--sky-d);font-weight:800;text-decoration:none;border-bottom:2px solid var(--yellow)}
+.city{height:clamp(180px,26vw,320px);margin:40px -20px 0;background:url(media/sky.jpg) center bottom/cover no-repeat;mask:linear-gradient(180deg,transparent,#000 45%)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.spark{position:fixed;pointer-events:none;z-index:90;width:4px;height:16px;border-radius:2px}
+
+@media (max-width:900px){
+  .take{grid-template-columns:minmax(0,1fr);gap:46px}
+  .device{width:min(290px,86%)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tips{grid-template-columns:minmax(0,1fr)}
+  .premiere{grid-template-columns:minmax(0,1fr);padding:32px 24px 44px}
+  .premiere .btn{justify-self:start}
+  section{padding-block:80px 0}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .hero{--imgw:175vw;background-image:url(media/sky-m.jpg);padding-bottom:calc(var(--imgw) * .667 * .52)}
+  .hero-in{padding-top:26px}
+  h1{font-size:clamp(30px,10vw,40px)}
+  h1 span{white-space:nowrap}
+  .cta-row .btn{flex:1 1 auto;justify-content:center;padding:13px 18px;font-size:16px}
+  .lead{font-size:18px}
+  .tape span{font-size:16px;padding:8px 0}
+  .tape i{margin:0 16px}
+  .specs{gap:8px}.specs li{padding:12px;font-size:13px}.specs b{font-size:15px}
+  .steps,.results{grid-template-columns:minmax(0,1fr)}
+  .steps li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 16px;padding:18px}
+  .steps li::before{grid-row:span 2;margin:0}
+  .results{gap:26px}
+  .prompt pre{font-size:13px;padding:18px}
+  .p-top{padding:12px 14px}.p-note{padding:12px 16px}
+  .p-title{font-size:13px;white-space:nowrap}.copy{min-width:96px;padding:9px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener"><img src="media/logo.png" alt="Yuvi.AI"><span>Yuvi.AI</span></a>
+      <span class="badge">Seedance 2.5</span>
+    </div>
+    <div class="hero-in">
+      <p class="eyebrow">הפרומפט מהריל</p>
+      <h1>פרומפט אחד.<br><span>כל בניין נבנה מאפס.</span></h1>
+      <p class="lead">מעלים תמונה אחת של בניין, ו-Seedance 2.5 בונה אותו מול העיניים, מקווי זהב על הקרקע ועד הבניין האמיתי.</p>
+      <div class="cta-row">
+        <a class="btn" href="#prompt">לפרומפט המלא ←</a>
+        <a class="btn ghost" href="#how">איך משתמשים</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tape-wrap" aria-hidden="true"><div class="tape"><div class="tape-row" id="tapeRow"><span>תמונה אחת<i></i>פרומפט אחד<i></i>כל בניין<i></i>10 שניות<i></i>Seedance 2.5<i></i></span></div></div></div>
+
+<main>
+  <section class="wrap" id="take">
+    <div class="take">
+      <div>
+        <p class="kicker">ככה זה נראה</p>
+        <h2>10 שניות. טייק אחד.<br>בלי עריכה.</h2>
+        <p class="sub">רחפן טס דרך המגרש, והבניין נבנה מאחוריו: קו זהב על הקרקע, שלד, נפח, ובסוף הבניין האמיתי, בדיוק כמו בתמונה שהעליתם.</p>
+        <ul class="specs reveal">
+          <li><b>Seedance 2.5</b>המודל</li>
+          <li><b>תמונה אחת</b>כרפרנס</li>
+          <li><b>9:16</b>10 שניות</li>
+        </ul>
+      </div>
+      <figure class="device reveal">
+        <div class="screen"><video src="media/studio.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="סרטון: הבניין נבנה מקווי זהב עד שהוא אמיתי"></video></div>
+        <figcaption>הבניין שלי</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="how">
+    <div class="head">
+      <p class="kicker">איך משתמשים</p>
+      <h2>ארבעה צעדים, תמונה אחת</h2>
+    </div>
+    <ol class="steps reveal">
+      <li><b>בוחרים תמונה של בניין</b><span>תמונה אנכית אחת, של הבניין כמו שאתם רוצים לראות אותו בסוף. בניין קיים, בניין שתכננתם, או בניין שיצרתם ב-AI.</span></li>
+      <li><b>פותחים את Seedance 2.5</b><span>ומעלים את התמונה כתמונת רפרנס.</span></li>
+      <li><b>מדביקים את הפרומפט</b><span>בלי לשנות מילה. בכל מקום שכתוב בו <code>@image</code>, הכוונה לתמונה שהעליתם.</span></li>
+      <li><b>10 שניות, 9:16, ומייצרים</b><span>כמו בסרטונים שבדף. ככה הם נוצרו.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="results">
+    <div class="head">
+      <p class="kicker">ככה זה יצא</p>
+      <h2>אותו פרומפט, שני בניינים</h2>
+      <p class="sub">לא שיניתי בפרומפט אף מילה. רק התמונה התחלפה.</p>
+    </div>
+    <div class="results reveal">
+      <figure class="result">
+        <div class="pair">
+          <video src="media/studio.mp4" poster="media/studio-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="הבניין שלי נבנה מאפס"></video>
+          <div class="ref"><img src="media/studio-ref.jpg" alt="תמונת הרפרנס: בניין באוהאוס במנטה וורוד" loading="lazy" width="600" height="1075"><span>התמונה</span></div>
+        </div>
+        <figcaption><h3>הבניין שלי</h3><p>באוהאוס שיצרתי בתמונה אחת, עם הלוגו שלי על החזית.</p></figcaption>
+      </figure>
+      <figure class="result">
+        <div class="pair">
+          <video src="media/azrieli.mp4" poster="media/azrieli-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="מגדלי עזריאלי נבנים מאפס"></video>
+          <div class="ref"><img src="media/azrieli-ref.jpg" alt="תמונת הרפרנס: מגדלי עזריאלי בתל אביב" loading="lazy" width="600" height="843"><span>התמונה</span></div>
+        </div>
+        <figcaption><h3>עזריאלי</h3><p>שלושה מגדלים, עגול ושני מרובעים, והפרומפט שמר על כולם.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="prompt">
+    <div class="head">
+      <p class="kicker">הפרומפט</p>
+      <h2>מוכן להדבקה</h2>
+    </div>
+    <div class="prompt reveal" id="promptBox">
+      <div class="p-top">
+        <div><div class="p-title">the-build-prompt.txt</div><div class="p-meta">באנגלית, כמו שהוא</div></div>
+        <button class="copy" type="button">העתקה</button>
+      </div>
+      <p class="p-note">כל <code>@image</code> בפרומפט הוא התמונה שהעליתם. לא צריך לשנות שום דבר אחר.</p>
+      <pre id="promptText">## GENERATION GOAL
+
+Create a breathtaking 10-second single-take cinematic FPV architectural reveal.
+
+The architecture from `@image` is progressively generated in real time by the movement of the camera — as if the drone itself is activating and constructing the building while flying through the site.
+
+`@image` is the absolute visual source of truth and the FINAL DESTINATION FRAME.
+
+The entire sequence must naturally and precisely converge into the architecture, environment, lighting and final composition shown in `@image`.
+
+Preserve the exact:
+
+* building geometry
+* proportions and massing
+* number of floors
+* façade composition
+* windows and openings
+* balconies
+* materials
+* roofline
+* landscape relationship
+* surrounding environment
+* overall visual identity
+
+The architecture must never be redesigned or reinterpreted.
+
+One continuous shot.
+No cuts.
+
+---
+
+## VISUAL CONCEPT
+
+At the beginning, the real location already exists, but the target architecture has not yet fully materialized.
+
+As the FPV drone moves through the site, an elegant wave of warm golden architectural energy follows its trajectory.
+
+The building is generated progressively through four visually distinct stages:
+
+**precision golden tracing → structural wireframe → translucent architectural volume → completely photorealistic material**
+
+The transformation must travel naturally through space.
+
+The building should never simply fade into existence.
+
+It must feel as though every structural element is being physically generated milliseconds behind the moving camera.
+
+The drone is effectively “printing” the architecture into reality.
+
+---
+
+## CAMERA CHARACTER
+
+Premium cinematic FPV drone flight.
+
+Fast, confident and immersive, but controlled and elegant.
+
+Realistic:
+
+* acceleration
+* inertia
+* banking
+* momentum
+* small FPV corrections
+* cinematic motion blur
+* wide-angle spatial depth
+* strong architectural parallax
+
+The movement should feel physically flown through a real location rather than digitally animated.
+
+The target architecture must already be nearby and visually relevant from the first frame.
+
+Never begin with a distant aerial approach.
+
+---
+
+## 00:00–00:02 — IGNITION
+
+Start approximately 1–2 meters above ground level, extremely close to the target site.
+
+Use a powerful low-angle composition looking toward the future architecture.
+
+The building is still absent.
+
+The drone immediately accelerates forward, skimming close above the ground.
+
+As it passes, a razor-thin line of brilliant warm-gold energy races across the surface directly beneath and behind the camera.
+
+The line precisely traces the true footprint of the building from `@image`.
+
+Within fractions of a second, foundation geometry begins emerging behind the drone.
+
+Golden structural lines shoot outward from the footprint.
+
+Columns ignite upward.
+
+Floor boundaries begin forming.
+
+The effect must feel extremely precise, fast and satisfying.
+
+The camera then transitions into a strong rising arc.
+
+---
+
+## 00:02–00:04.5 — STRUCTURE RISE
+
+The drone climbs tightly alongside the emerging architecture.
+
+The construction wave follows immediately behind it.
+
+As the camera rises:
+
+floor plates extend into place,
+
+structural columns connect,
+
+balconies project outward,
+
+façade grids propagate rapidly,
+
+window openings resolve,
+
+rooflines begin taking shape.
+
+The building grows upward in exact accordance with `@image`.
+
+Use a close architectural fly-by.
+
+Allow unfinished glowing geometry to pass near the lens, creating dramatic foreground parallax.
+
+Ahead of the drone: incomplete structure.
+
+Beside the drone: active golden wireframe generation.
+
+Behind the drone: increasingly realistic finished architecture.
+
+This contrast should be visually spectacular.
+
+---
+
+## 00:04.5–00:07 — HERO ORBIT / MATERIALIZATION WAVE
+
+The drone banks elegantly around one of the building's most visually distinctive corners.
+
+Create a sweeping cinematic arc with strong depth and parallax.
+
+The active construction wave now travels laterally across the façade.
+
+Fine golden lines race across architectural surfaces like intelligent structural pathways.
+
+Where they pass:
+
+wireframe becomes solid,
+
+translucent geometry becomes real material,
+
+glass becomes reflective,
+
+stone gains texture and depth,
+
+concrete becomes physically realistic,
+
+metal catches natural highlights,
+
+railings, frames and façade details resolve cleanly.
+
+Landscape elements connected to the architecture can progressively resolve as well:
+
+paving,
+paths,
+planters,
+vegetation,
+water features,
+site lighting,
+
+but only where they exist in `@image`.
+
+Keep the effect elegant and architectural.
+
+The visual spectacle should come from precision, movement and transformation — not from explosions.
+
+---
+
+## 00:07–00:08.5 — THE WOW MOMENT
+
+The camera performs its strongest cinematic maneuver.
+
+Pass extremely close to a major architectural edge, balcony line, structural frame or façade element, then smoothly reveal the broader completed structure.
+
+For a brief moment, allow the frame to contain three simultaneous states of the building:
+
+foreground:
+luminous structural wireframe
+
+midground:
+architecture actively becoming physical
+
+background:
+fully completed photorealistic building
+
+The golden construction wave sweeps rapidly across the final remaining incomplete façade.
+
+Use delicate microscopic particles and tiny metallic sparks only along the active transformation boundary.
+
+The effect should feel technologically advanced, luxurious and almost impossible — yet still physically integrated into the architecture.
+
+---
+
+## 00:08.5–00:10 — REALITY LOCK
+
+The FPV energy gradually transforms into a polished cinematic camera move.
+
+Acceleration decreases.
+
+Banking reduces.
+
+Camera movement becomes increasingly stable.
+
+The final golden traces race across the last unfinished architectural surfaces.
+
+Everything resolves into real-world materials.
+
+The construction glow disappears completely.
+
+The environment becomes fully photorealistic.
+
+The camera elegantly glides toward the exact viewpoint represented by `@image`.
+
+During the final second, perform an almost imperceptible cinematic ease-in until the composition becomes the reference frame.
+
+Match `@image` as closely as possible in:
+
+camera position,
+camera height,
+viewing angle,
+lens perspective,
+building scale,
+orientation,
+geometry,
+landscape,
+lighting,
+shadows,
+sky,
+atmosphere,
+materials,
+color grading.
+
+The final moment must contain no visual effect whatsoever.
+
+No wireframe.
+
+No glow.
+
+No particles.
+
+Only the completed real architecture.
+
+Hold the finished composition briefly.
+
+It should feel as though the moving cinematic world has seamlessly become `@image`.
+
+---
+
+## VISUAL QUALITY
+
+Ultra-photorealistic premium architectural cinematography.
+
+Real-world scale.
+
+Accurate perspective.
+
+Physically believable glass and reflections.
+
+Natural sunlight.
+
+Rich material detail.
+
+Beautiful highlight rolloff.
+
+Realistic global illumination.
+
+Natural atmospheric depth.
+
+Professional architectural-film color grading.
+
+Highly detailed environment.
+
+Strong but believable cinematic contrast.
+
+The final architecture should look photographed, not rendered.
+
+---
+
+## EFFECT DESIGN
+
+Construction energy:
+
+thin,
+precise,
+warm metallic gold,
+high-resolution,
+elegantly emissive,
+architecturally controlled.
+
+Use the golden effect primarily to reveal geometry and motion.
+
+The visual language should feel like sophisticated computational architecture becoming physical reality.
+
+Not fantasy magic.
+
+Not a generic sci-fi hologram.
+
+---
+
+## CRITICAL ARCHITECTURAL LOCK
+
+Every stage of construction must logically converge toward the exact building shown in `@image`.
+
+Preserve all major architectural features throughout the sequence.
+
+Do not introduce alternative designs.
+
+Do not add floors, towers, balconies, openings or structures that do not exist in the reference.
+
+Geometry must remain stable and coherent during camera movement.
+
+The final frame must match `@image` as closely as physically possible.
+
+---
+
+## AVOID
+
+Architectural redesign, invented structural elements, unstable or melting geometry, excessive neon, fantasy magic, chaotic particle explosions, game-engine aesthetics, plastic CGI surfaces, and any final composition that drifts away from `@image`.
+
+---
+
+## FINAL FEELING
+
+The viewer should feel that a real FPV drone is racing through an empty site while the exact architecture from `@image` is being generated immediately behind its flight path.
+
+Geometry becomes structure.
+
+Structure becomes material.
+
+Material becomes reality.
+
+Fast at first.
+
+Spectacular in the middle.
+
+Elegant at the end.
+
+The final transformation into the exact reference image should feel effortless, seamless and unforgettable.</pre>
+      <button class="more" type="button" id="more">להציג את כל הפרומפט ↓</button>
+    </div>
+  </section>
+
+  <section class="wrap" id="tips">
+    <div class="head">
+      <p class="kicker">לפני שלוחצים על יצירה</p>
+      <h2>שלושה דברים ששווה לדעת</h2>
+    </div>
+    <div class="tips reveal">
+      <div class="tip"><b>התמונה היא הפריים האחרון</b><p>הסרטון נגמר בזווית, בתאורה ובשמיים של התמונה. רוצים סוף אחר? מחליפים תמונה, לא פרומפט.</p></div>
+      <div class="tip"><b>אותו פרומפט, כל בניין</b><p>בפרומפט אין אף מילה על בניין מסוים. הבניין מגיע רק מהתמונה.</p></div>
+      <div class="tip"><b>כל טייק בונה אחרת</b><p>על הבניין שלי הרצתי 3 טייקים. כל אחד בנה אותו בדרך אחרת, וכל השלושה נגמרו בתמונה.</p></div>
+    </div>
+
+    <div class="premiere reveal" id="waitlist">
+      <div>
+        <span class="soon">בקרוב</span>
+        <h2>סדנת AI מקיפה</h2>
+        <p>אני בונה סדנה שמלמדת ליצור תמונות וסרטונים עם AI, מהרעיון ועד התוצאה. רוצים לשמוע עליה ראשונים? השאירו פרטים, ואעדכן כשהיא נפתחת.</p>
+      </div>
+      <a class="btn" href="https://yuvalmoyal2.github.io/Yuvi.Ai-guides/waitlist/?src=building" target="_blank" rel="noopener">אני רוצה לשמוע ראשון ←</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="bye">בניתם בניין? אני רוצה לראות.</p>
+  <p>תייגו אותי ב-<a href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener" class="ltr">@yuvi.ai1</a></p>
+  <div class="city" aria-hidden="true"></div>
+</footer>
+
+<script>
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the tape: repeat its text so the loop never shows a gap
+  var row = document.getElementById('tapeRow'), unit = row.innerHTML; row.innerHTML = new Array(9).join(unit);
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var bar = document.getElementById('progress');
+  addEventListener('scroll', function(){ var h = document.documentElement; bar.style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight)) + '%'; }, {passive:true});
+
+  // result clips play only while on screen (saves data on phones)
+  var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target;
+    if (e.isIntersecting && !still){ v.preload = 'auto'; var p = v.play(); if (p) p.catch(function(){}); } else v.pause(); }); }, {threshold:.35});
+  document.querySelectorAll('video[data-auto]').forEach(function(v){ vio.observe(v); });
+
+  var pre = document.getElementById('promptText'), raw = pre.textContent;
+  pre.innerHTML = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/^(## .*)$/gm,'<span class="h">$1</span>').replace(/@image/g,'<span class="at">@image</span>');
+  var box = document.getElementById('promptBox'), more = document.getElementById('more');
+  more.addEventListener('click', function(){ var o = box.classList.toggle('open'); more.textContent = o ? 'לקפל ↑' : 'להציג את כל הפרומפט ↓'; if (!o) box.scrollIntoView({block:'start'}); });
+
+  function sparks(x, y0){ if (still) return;
+    var cols = ['#FFC72C','#1287EA','#0E2A47','#FFE38A'];
+    for (var i = 0; i < 18; i++){ var c = document.createElement('i'); c.className = 'spark'; c.style.background = cols[i % 4];
+      c.style.left = x + 'px'; c.style.top = y0 + 'px'; document.body.appendChild(c);
+      var dx = (Math.random() - .5) * 240, dy = -50 - Math.random() * 140, r = Math.random() * 360;
+      c.animate([{transform:'translate(0,0) rotate(' + r + 'deg)', opacity:1}, {transform:'translate(' + dx + 'px,' + (dy + 230) + 'px) rotate(' + (r + 200) + 'deg)', opacity:0}], {duration:900 + Math.random() * 500, easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish = (function(el){ return function(){ el.remove(); }; })(c); } }
+  var btn = document.querySelector('.copy');
+  btn.addEventListener('click', function(){
+    var done = function(){ btn.textContent = 'הועתק ✓'; btn.classList.add('ok'); var r = btn.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top);
+      setTimeout(function(){ btn.textContent = 'העתקה'; btn.classList.remove('ok'); }, 1600); };
+    // Instagram's in-app browser often blocks the clipboard API, so fall back to execCommand, then to selecting the text
+    var legacy = function(){
+      var ta = document.createElement('textarea'); ta.value = raw; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;clip-path:inset(50%)';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, raw.length);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (ok) done(); else { btn.textContent = 'סמנו והעתיקו ידנית'; box.classList.add('open'); var sel = window.getSelection(), rg = document.createRange(); rg.selectNodeContents(pre); sel.removeAllRanges(); sel.addRange(rg); }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(raw).then(done, legacy); else legacy();
+  });
+})();
+</script>
+</body>
+</html>
