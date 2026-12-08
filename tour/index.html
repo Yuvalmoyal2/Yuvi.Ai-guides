@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משרטוט לסיור בדירה, בשלושה פרומפטים | Yuvi.AI</title>
+<meta name="description" content="מצלמים את השרטוט, מעלים ל-GPT, ומקבלים דירה בתלת-ממד וסיור שהלקוח מסתובב בו מהטלפון. שלושה פרומפטים מוכנים להעתקה.">
+<meta property="og:title" content="משרטוט לסיור בדירה, בשלושה פרומפטים">
+<meta property="og:description" content="סיור תלת-ממדי שהלקוח מסתובב בו מהטלפון, כקישור שאפשר לשלוח.">
+<meta property="og:image" content="media/og.jpg">
+<meta name="theme-color" content="#0B2B28">
+<link rel="icon" href="media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Yuvi.AI guide · "from the drawing to the model": the reel's deep teal and turquoise, cream paper, a coral-pink accent,
+   clay 3D objects (GPT Image) and the real results of the three prompts (Codex). Free = the whole tour as a link;
+   the realistic real-estate film = the workshop. */
+:root{
+  --teal:#0B2B28; --teal2:#0F3D38; --acc:#16C7B0; --acc2:#5EE6D2; --acc-d:#0E8F80;
+  --cream:#FBF7EF; --ink:#10221F; --ink2:#3F524E; --muted:#7A8A86; --line:rgba(16,34,31,.10);
+  --pink:#FF2E86; --sun:#F5A800; --blue:#2D5BFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Rubik",system-ui,Arial,sans-serif;font-size:17px;line-height:1.75}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,var(--pink),var(--acc));z-index:90;box-shadow:0 0 18px var(--acc)}
+
+/* reveal: rises out of a blur */
+.rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}
+
+/* top bar: glass over the dark hero, paper later */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,box-shadow .4s}
+.topbar.solid{background:rgba(251,247,239,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;direction:ltr;font-weight:800;font-size:17px;text-decoration:none;color:#fff;transition:color .4s}
+.topbar.solid .brand{color:var(--ink)}
+.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--acc)}
+.brand b{color:var(--acc)}
+.menu{display:flex;gap:6px;margin-inline-start:auto}
+.menu a{text-decoration:none;font-size:14px;font-weight:500;color:rgba(255,255,255,.8);padding:6px 12px;border-radius:999px;transition:background .3s,color .3s}
+.menu a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbar.solid .menu a{color:var(--ink2)}.topbar.solid .menu a:hover{background:rgba(22,199,176,.14);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--teal);color:#fff;padding:96px 0 112px;isolation:isolate}
+.hero .grid{position:absolute;left:-50%;right:-50%;top:-10%;height:140%;z-index:-2;
+  background-image:linear-gradient(rgba(94,230,210,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(94,230,210,.10) 1px,transparent 1px),
+  linear-gradient(rgba(94,230,210,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(94,230,210,.05) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;transform:perspective(900px) rotateX(58deg);transform-origin:50% 100%;animation:grid 14s linear infinite;
+  -webkit-mask-image:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 75%,transparent)}
+@keyframes grid{to{background-position:0 120px,0 0,0 24px,0 0}}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.75;animation:drift 14s ease-in-out infinite alternate}
+.glow.a{width:520px;height:520px;background:#0F6B5F;top:-120px;right:-80px}
+.glow.b{width:460px;height:460px;background:#1B4C7A;bottom:-160px;left:10%;animation-delay:-5s}
+.glow.c{width:300px;height:300px;background:#FF2E86;opacity:.2;top:35%;left:30%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.12)}}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+.author{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 18px 5px 6px;font-size:14px;color:#CFE9E4;backdrop-filter:blur(6px)}
+.author img{width:40px;height:40px;border-radius:50%}
+.author b{color:#fff}
+.kicker{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;color:var(--acc2);background:rgba(22,199,176,.14);border:1px solid rgba(22,199,176,.4);border-radius:999px;padding:4px 14px}
+h1{font-size:clamp(48px,7.2vw,94px);line-height:.98;font-weight:900;margin:18px 0 20px;letter-spacing:-.02em}
+h1 .l1{display:block;color:#9FD8FF;position:relative;width:max-content}
+h1 .l1::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.07em;background:repeating-linear-gradient(90deg,#9FD8FF 0 12px,transparent 12px 20px);opacity:.7}
+h1 .l2{display:inline-block;padding-bottom:.08em;background:linear-gradient(100deg,var(--acc2),var(--acc) 40%,#FFB3D3 70%,var(--pink));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.lead{font-size:clamp(17px,2vw,21px);color:#CFE9E4;max-width:560px;margin:0 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--teal);padding:14px 28px;border-radius:16px;text-decoration:none;font-weight:800;border:0;box-shadow:0 6px 0 var(--acc-d),0 20px 40px -14px rgba(22,199,176,.7);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--acc-d),0 26px 50px -14px rgba(22,199,176,.8)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--acc-d)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.28)}
+.stats{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}
+.stat b{display:block;font-size:42px;font-weight:900;line-height:1;color:#fff}
+.stat span{font-size:14px;color:#9EC4BE}
+.stage{position:relative;aspect-ratio:1/1}
+.stage .model{position:absolute;top:-6%;left:-4%;width:108%;height:auto;aspect-ratio:1/1;max-width:none;filter:drop-shadow(0 50px 60px rgba(0,0,0,.45));animation:bob 7s ease-in-out infinite;will-change:transform}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.ring{position:absolute;left:10%;right:10%;bottom:2%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(22,199,176,.5),transparent);filter:blur(12px)}
+.float{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);animation:pop .8s cubic-bezier(.16,1.4,.3,1) both,hover 5s ease-in-out infinite}
+.float i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(22,199,176,.2)}
+.float small{font-weight:500;color:var(--muted)}
+.float.f1{top:2%;right:2%;animation-delay:.6s,1.4s}
+.float.f2{top:48%;left:0;animation-delay:.9s,0s}.float.f2 i{background:var(--pink);box-shadow:0 0 0 5px rgba(255,46,134,.2)}
+.float.f3{bottom:18%;right:4%;animation-delay:1.2s,2.4s}.float.f3 i{background:var(--sun);box-shadow:0 0 0 5px rgba(245,168,0,.2)}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}}
+@keyframes hover{50%{transform:translateY(-8px)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;z-index:1}
+
+/* marquee */
+.marquee{background:var(--acc);color:var(--teal);overflow:hidden;white-space:nowrap;font-weight:800;font-size:18px;padding:14px 0;transform:rotate(-1.2deg);margin:-30px -20px 0;position:relative;z-index:3;box-shadow:0 20px 40px -24px rgba(11,43,40,.6)}
+.marquee .track{display:inline-flex;gap:34px;animation:mq 38s linear infinite;padding-inline-start:34px}
+.marquee span{display:inline-flex;align-items:center;gap:34px}
+.marquee span::after{content:"✦";color:var(--pink)}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* sections */
+section{padding-block:54px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--acc-d);letter-spacing:.04em}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--pink)}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.06;font-weight:900;margin:8px 0 14px;letter-spacing:-.01em}
+h2 mark{background:linear-gradient(transparent 58%,rgba(22,199,176,.35) 58%);color:inherit;padding:0 .05em}
+.sub{color:var(--ink2);max-width:660px;margin:0 0 24px;font-size:18px}
+
+/* the window: the tour Codex built for the reel, to walk around in (loads on a click; a phone opens it full screen) */
+.play{position:relative;isolation:isolate;padding-block:58px 50px}
+.play::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;background:linear-gradient(var(--cream),#E6F5F0 22%,#E6F5F0 78%,var(--cream))}
+.playhead{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:18px}
+.win{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 70px 120px -60px rgba(11,43,40,.8),0 0 0 1px var(--line)}
+.win .wbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--teal);direction:ltr}
+.win .wbar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.win .wbar i:nth-child(2){background:#FEBC2E}.win .wbar i:nth-child(3){background:#28C840}
+.win .wbar .u{margin-left:12px;flex:1;background:rgba(255,255,255,.1);color:#CFE9E4;border-radius:8px;padding:4px 12px;font-size:13px}
+.win .wbar a{font-size:13px;font-weight:800;color:var(--teal);background:var(--acc);text-decoration:none;padding:5px 12px;border-radius:8px}
+.win .view{position:relative;height:min(760px,82vh);background:#E9E1D2}
+.win iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#F6F2E9}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#E9E1D2 center top/cover no-repeat;display:grid;place-items:center;cursor:pointer}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,43,40,.05) 30%,rgba(11,43,40,.6))}
+.poster .go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:14px;background:var(--pink);color:#fff;font-weight:900;font-size:21px;border-radius:999px;padding:14px 30px 14px 16px;box-shadow:0 0 0 10px rgba(255,46,134,.22),0 24px 50px -16px rgba(255,46,134,.9);animation:pulse2 2.2s ease-in-out infinite}
+.poster .go i{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center;font-style:normal;font-size:17px}
+@keyframes pulse2{50%{box-shadow:0 0 0 18px rgba(255,46,134,0),0 24px 50px -16px rgba(255,46,134,.9)}}
+.poster .hint{position:absolute;bottom:18px;right:0;left:0;z-index:1;text-align:center;color:#fff;font-weight:700;font-size:15px}
+.loading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#F6F2E9;color:var(--ink2);font-weight:700;transition:opacity .4s}
+.loading span{display:inline-flex;align-items:center;gap:12px}
+.loading span::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid var(--acc);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.howto{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.howto span{font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--ink2)}
+.howto b{color:var(--ink)}
+@media (max-width:900px){.playhead{grid-template-columns:1fr}.win .view{height:auto;aspect-ratio:4/5}}
+/* the morph: the plan and what was built from it */
+.morph{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.cmp{position:relative;aspect-ratio:1000/774;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;background:#fff;box-shadow:0 60px 100px -60px rgba(11,43,40,.7),0 0 0 1px var(--line);cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.25)}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 0 0 8px rgba(255,46,134,.22),0 14px 30px -6px rgba(255,46,134,.8)}
+.cmp .lbl{position:absolute;bottom:14px;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.cmp .lbl.a{left:14px;color:var(--blue)}.cmp .lbl.b{right:14px;color:var(--acc-d)}
+.facts{display:grid;gap:12px;margin-top:6px}
+.fact{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 18px;font-size:16px;box-shadow:0 20px 40px -34px rgba(11,43,40,.6)}
+.fact b{font-size:30px;font-weight:900;color:var(--acc-d);min-width:46px;text-align:center}
+
+/* what you need */
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 26px 24px;box-shadow:0 40px 70px -56px rgba(11,43,40,.7);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.card:hover{box-shadow:0 50px 80px -50px rgba(11,43,40,.75)}
+.need .card{text-align:center;margin-top:56px;padding-top:0}
+.card .ic{width:130px;height:130px;margin:-66px auto 6px;filter:drop-shadow(0 22px 22px rgba(11,43,40,.3));transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.card:hover .ic{transform:translateY(-8px) rotate(-4deg) scale(1.04)}
+.card h3{margin:0 0 6px;font-size:21px}
+.card p{margin:0;color:var(--ink2);font-size:16px}
+
+/* ---------- the steps: a scroll story ---------- */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.story .stick{position:sticky;top:96px;height:calc(100vh - 130px);max-height:720px}
+.vis{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.95);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.vis.on{opacity:1;transform:none;pointer-events:auto}
+.vis::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(22,199,176,.22),transparent);z-index:-1}
+.step{min-height:64vh;display:flex;flex-direction:column;justify-content:center;padding-block:30px}
+.step .n{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--teal);color:#fff;font-weight:900;font-size:28px;box-shadow:0 18px 34px -16px rgba(11,43,40,.9);margin-bottom:14px;transition:background .4s,transform .5s cubic-bezier(.16,1.4,.3,1)}
+.step.on .n{background:var(--pink);transform:rotate(-6deg) scale(1.06)}
+.step h3{margin:0 0 8px;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:900}
+.step .why{margin:0 0 18px;color:var(--ink2);font-size:17px}
+.inline-vis{display:none}
+.dots{position:absolute;left:-30px;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(16,34,31,.2);transition:background .3s,transform .3s}
+.dots i.on{background:var(--pink);transform:scale(1.5)}
+
+#steps{position:relative;isolation:isolate}
+#steps::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;background:linear-gradient(var(--cream),#E6F5F0 12%,#E6F5F0 88%,var(--cream)),radial-gradient(700px 500px at 85% 30%,rgba(22,199,176,.18),transparent);background-blend-mode:multiply}
+#steps::after{content:"";position:absolute;top:8%;bottom:8%;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;opacity:.5;background-image:linear-gradient(rgba(14,143,128,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(14,143,128,.08) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+/* the prompt bubble */
+.prompt{position:relative;background:var(--teal);color:#EAFBF7;border-radius:22px 22px 6px 22px;padding:20px 22px 18px;font-size:16px;line-height:1.75;white-space:pre-wrap;box-shadow:0 30px 60px -36px rgba(11,43,40,.95);background-image:radial-gradient(400px 200px at 100% 0,rgba(22,199,176,.2),transparent)}
+.prompt .who{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--acc2);margin-bottom:8px;letter-spacing:.05em;white-space:normal;padding-left:100px}
+.prompt .who i{width:18px;height:18px;border-radius:6px;background:var(--acc);display:inline-block;flex:none}
+.copy{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--teal);border:0;border-radius:11px;padding:6px 14px;font-weight:800;font-size:14px;transition:transform .2s,background .2s;box-shadow:0 8px 18px -8px rgba(22,199,176,.9)}
+.copy:hover{transform:translateY(-1px)}
+.copy.ok{background:#fff}
+.tip{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:#FFF6DD;border:1px solid #F3DC9A;border-radius:16px;padding:12px 16px;font-size:15px;color:#4a3a06}
+.tip b{color:#7a5a00}
+
+/* visuals */
+.answer{width:min(480px,100%);margin:0;background:#fff;border:1px solid var(--line);border-radius:26px 26px 26px 8px;padding:20px 22px;font-size:15px;box-shadow:0 60px 100px -60px rgba(11,43,40,.75)}
+.answer .who2{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:10px;letter-spacing:.04em}
+.answer .who2 i{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--teal),var(--acc),var(--teal));display:inline-block}
+.answer table{width:100%;border-collapse:collapse;font-size:14px}
+.answer td,.answer th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+.answer th{font-size:12px;color:var(--muted);font-weight:700}
+.answer .flag{margin-top:12px;background:rgba(255,46,134,.08);border:1px solid rgba(255,46,134,.3);border-radius:12px;padding:9px 12px;font-size:14px}
+.answer figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.browser{width:min(580px,100%);margin:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 70px 110px -60px rgba(11,43,40,.8),0 0 0 1px var(--line)}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#EEF1EE;direction:ltr}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.browser .bar i:nth-child(2){background:#FEBC2E}.browser .bar i:nth-child(3){background:#28C840}
+.browser .bar span{margin-left:10px;font-size:12px;color:#7A8A86;background:#fff;border-radius:7px;padding:2px 10px;flex:1;text-align:left}
+.browser figcaption{font-size:13px;color:var(--muted);padding:8px 14px 10px}
+.phone{width:min(290px,78%);border-radius:44px;background:#0d1110;padding:11px;box-shadow:0 70px 110px -50px rgba(11,43,40,.85),inset 0 0 0 2px #2a302e}
+.phone .scr{border-radius:34px;overflow:hidden;aspect-ratio:390/844;background:#000}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover}
+
+/* link */
+.linkhead{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.linkhead img{width:180px;filter:drop-shadow(0 30px 30px rgba(11,43,40,.3));animation:bob 6s ease-in-out infinite}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;margin-top:40px}
+.flow::before{content:"";position:absolute;top:47px;left:10%;right:10%;height:3px;background:repeating-linear-gradient(90deg,var(--acc) 0 12px,transparent 12px 22px);background-size:44px 100%;animation:dash 1.6s linear infinite}
+@keyframes dash{to{background-position:44px 0}}
+.flow .card{text-align:center;padding-top:20px}
+.flow .k{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 0 0 8px #fff,0 0 0 10px rgba(22,199,176,.45)}
+.url{margin-top:22px;display:flex;align-items:center;gap:12px;background:#fff;border:2px dashed rgba(22,199,176,.6);border-radius:18px;padding:14px 18px;font-size:16px}
+.url .ltr{color:var(--acc-d);font-weight:800}
+.note{margin-top:12px;font-size:15px;color:var(--ink2)}
+
+/* bonus */
+.bonus{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;background:linear-gradient(120deg,#fff,#E4F7F2);border:1px solid var(--line);border-radius:32px;padding:34px 38px;box-shadow:0 40px 80px -60px rgba(11,43,40,.7)}
+.bonus .ic{width:160px;filter:drop-shadow(0 24px 24px rgba(11,43,40,.3));animation:bob 6s ease-in-out infinite}
+.bonus .phone{width:190px;border-radius:30px;padding:7px}.bonus .phone .scr{border-radius:24px}
+
+/* fixes */
+.fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fix{border-top:6px solid var(--acc)}
+.fix:nth-child(2){border-top-color:var(--pink)}.fix:nth-child(3){border-top-color:var(--sun)}
+.fix h3{margin:0 0 4px;font-size:20px}
+.fix .prompt{margin-top:14px;font-size:15px;padding-top:52px}
+
+/* workshop */
+.workshop{position:relative;overflow:hidden;border-radius:36px;min-height:580px;display:flex;align-items:center;color:#fff;isolation:isolate;box-shadow:0 80px 120px -70px rgba(11,43,40,.9)}
+.workshop .bg{position:absolute;inset:0;z-index:-2;background:url(media/workshop.jpg) 30% center/cover;transform:scale(1.06);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.16) translate(2%,-1%)}}
+.workshop::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(6,24,22,.92) 0%,rgba(6,24,22,.72) 34%,rgba(6,24,22,.12) 58%,rgba(6,24,22,0) 72%)}
+.workshop::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.workshop .inner{padding:56px 54px;max-width:610px}
+.soon{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:4px 16px}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.6)}}
+.workshop h2{color:#fff}
+.workshop p{color:#D6EEE9;font-size:18px;margin:0 0 28px}
+.workshop .btn{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 var(--acc-d),0 0 0 0 rgba(22,199,176,.55)}60%{box-shadow:0 6px 0 var(--acc-d),0 0 0 16px rgba(22,199,176,0)}}
+
+footer{padding-block:50px 70px;text-align:center;color:var(--ink2)}
+footer .bye{font-size:22px;font-weight:900;color:var(--ink);margin:0 0 6px}
+
+@media (max-width:900px){
+  .hero{padding:96px 0 120px}
+  .hero .wrap,.morph,.story,.linkhead{grid-template-columns:1fr}
+  .stage{order:-1;max-width:380px;width:92%;margin:-10px auto 6px}
+  .need,.fixes{grid-template-columns:1fr}
+  .need .card{margin-top:70px}
+  .flow{grid-template-columns:1fr}.flow::before{display:none}
+  .flow .card{display:grid;grid-template-columns:58px 1fr;gap:4px 16px;text-align:right;align-items:center}.flow .k{grid-row:span 2;margin:0}.flow .card h3,.flow .card p{margin:0}
+  .story .stick{display:none}
+  .step{min-height:0;padding-block:26px}
+  .inline-vis{display:grid;place-items:center;margin-top:26px}
+  .bonus{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 22px}
+  .workshop .inner{padding:40px 26px}
+  .workshop::before{background:linear-gradient(0deg,rgba(6,24,22,.96) 0%,rgba(6,24,22,.82) 55%,rgba(6,24,22,.2) 100%)}
+  .workshop{min-height:640px;align-items:flex-end}
+  .menu{display:none}
+  .linkhead img{width:130px;margin:0 auto}
+  .float{font-size:13px;padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none;filter:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener"><img src="media/logo.png" alt="Yuvi.AI"><span>Yuvi<b>.</b>AI</span></a>
+    <nav class="menu"><a href="#play">הסיור</a><a href="#need">מה צריך</a><a href="#steps">שלושה צעדים</a><a href="#link">קישור ללקוח</a><a href="#fixes">תיקונים</a><a href="#workshop">הסדנה</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="grid"></div><span class="glow a"></span><span class="glow b"></span><span class="glow c"></span>
+  <div class="wrap">
+    <div>
+      <div class="rv"><span class="author"><img src="media/logo.png" alt=""><span><b>יובל</b> · Yuvi.AI</span></span></div>
+      <div class="rv d1"><span class="kicker">לקבלנים, למתווכים ולכל מי שמוכר דירה על הנייר</span></div>
+      <h1 class="rv d1"><span class="l1">משרטוט</span><span class="l2">לסיור בדירה</span></h1>
+      <p class="lead rv d2">במקום להסתבך עם שרטוט דו-ממדי, שאף אחד לא באמת מבין ממנו את החלל, את הקירות ואת הדירה עצמה, מצאתי פתרון היסטרי: <b>מעלים את השרטוט ל-GPT, ובשלושה פרומפטים מקבלים דירה בתלת-ממד, עם רהיטים, וסיור שהלקוח מסתובב בו מהטלפון.</b></p>
+      <div class="cta-row rv d3"><a class="btn" href="#play">להיכנס לדירה ▶</a><a class="btn ghost" href="#steps">לשלושת הצעדים</a></div>
+      <div class="stats rv d4">
+        <div class="stat"><b data-count="3">3</b><span>פרומפטים להעתקה</span></div>
+        <div class="stat"><b>0</b><span>תוכנות להתקין</span></div>
+        <div class="stat"><b data-count="1">1</b><span>קישור ללקוח</span></div>
+      </div>
+    </div>
+    <div class="stage rv d2">
+      <div class="ring"></div>
+      <img class="model" id="model" src="media/model.webp" alt="דגם של דירה שעולה מתוך שרטוט" width="1100" height="1100">
+      <div class="float f1"><i></i>סלון ומטבח <small>31.7 מ"ר</small></div>
+      <div class="float f2"><i></i>מרפסת <small>24 מ"ר</small></div>
+      <div class="float f3"><i></i>▷ סיור אוטומטי</div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 20, 480 90, 720 55 S 1200 10, 1440 50 L1440 90 L0 90 Z" fill="#FBF7EF"/></svg>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>סלון ומטבח</span><span>חדר הורים</span><span>חדר שינה 2</span><span>מרפסת 24 מ"ר</span><span>סיור אוטומטי</span><span>מפה עם "אתם כאן"</span><span>ג'ויסטיק בטלפון</span><span>קישור בוואטסאפ</span>
+  <span>סלון ומטבח</span><span>חדר הורים</span><span>חדר שינה 2</span><span>מרפסת 24 מ"ר</span><span>סיור אוטומטי</span><span>מפה עם "אתם כאן"</span><span>ג'ויסטיק בטלפון</span><span>קישור בוואטסאפ</span>
+</div></div>
+
+<main>
+  <section class="wrap play" id="play">
+    <div class="playhead">
+      <div class="rv"><span class="eyebrow">לשחק עם התוצאה</span><h2>היכנסו <mark>לדירה</mark></h2><p class="sub" style="margin-bottom:0">זה הסיור שקודקס בנה לי מהשרטוט של הריל. לוחצים, מסובבים, נכנסים לחדרים. ככה זה ייראה גם אצלכם, אחרי שלושת הפרומפטים.</p></div>
+    </div>
+    <div class="win rv d1">
+      <div class="wbar"><i></i><i></i><i></i><span class="u">casa-tel-aviv.html</span><a href="media/casa/index.html" target="_blank" rel="noopener">מסך מלא ↗</a></div>
+      <div class="view" id="view">
+        <button class="poster" id="poster" style="background-image:url(media/casa.jpg)" aria-label="לפתוח את הסיור התלת-ממדי">
+          <span class="go"><i>▶</i>להיכנס לדירה</span>
+          <span class="hint">נטען בלחיצה, ועובד גם בטלפון</span>
+        </button>
+      </div>
+    </div>
+    <div class="howto rv d2"><span><b>גוררים</b> כדי לסובב</span><span><b>"צפו בסיור"</b> לסיור אוטומטי</span><span><b>שרטוט · דגם · גובה העיניים</b> מחליפים תצוגה</span><span><b>בוקר · שקיעה · לילה</b> מחליפים אור</span></div>
+  </section>
+
+  <section class="wrap" id="morph" style="padding-top:30px">
+    <div class="morph">
+      <div>
+        <div class="rv"><span class="eyebrow">בדקתי בעצמי</span><h2>גררו, ותראו את השרטוט <mark>הופך לדירה</mark></h2>
+          <p class="sub">כדי לוודא שהפרומפטים עובדים, הרצתי אותם בדיוק כמו שהם על שרטוט של דירה אחרת. משמאל השרטוט שהעליתי, מימין מה שיצא לי.</p></div>
+        <div class="facts">
+          <div class="fact rv d1"><b data-count="10">10</b><span>חללים שהוא קרא לי מהשרטוט, עם מידות</span></div>
+          <div class="fact rv d2"><b data-count="11">11</b><span>תחנות בסיור האוטומטי, בלי לעבור בקירות</span></div>
+          <div class="fact rv d3"><b data-count="1">1</b><span>קובץ אחד, שנפתח בכל טלפון</span></div>
+        </div>
+      </div>
+      <div class="cmp rv d1" id="cmp">
+        <img src="media/cmp_plan.jpg" alt="השרטוט">
+        <img class="top" src="media/cmp_top.jpg" alt="הדירה שנבנתה מהשרטוט">
+        <span class="lbl a">השרטוט</span><span class="lbl b">הדירה</span>
+        <div class="bar"></div><div class="knob">⇆</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="need" style="padding-top:10px">
+    <div class="rv"><span class="eyebrow">לפני שמתחילים</span><h2>מה צריך</h2><p class="sub">שלושה דברים, וכולם כבר אצלכם.</p></div>
+    <div class="need">
+      <div class="card tilt rv d1"><img class="ic" src="media/i_camera.webp" alt=""><h3>צילום של השרטוט</h3><p>מהטלפון, ישר מלמעלה, באור יום. העיקר שהמידות ושמות החדרים נקראים. יש PDF מהאדריכל? צילום מסך שלו עובד מצוין.</p></div>
+      <div class="card tilt rv d2"><img class="ic" src="media/i_chat.webp" alt=""><h3>ChatGPT</h3><p>שיחה חדשה ב-GPT. בדקתי את הפרומפטים ב-Codex, הכלי של OpenAI לבנייה. בצ'אט החינמי לא בדקתי: אם הוא נעצר באמצע, כתבו לו "תמשיך".</p></div>
+      <div class="card tilt rv d3"><img class="ic" src="media/i_link.webp" alt=""><h3>חשבון חינמי ב-Netlify</h3><p>רק בשביל הקישור ללקוח, בצעד האחרון. נרשמים עם גוגל.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="steps">
+    <div class="rv"><span class="eyebrow">שלושה צעדים</span><h2>מעתיקים, מדביקים, <mark>מאשרים</mark></h2><p class="sub">כל פרומפט נשלח בתורו, באותה שיחה. לחצו "העתקה" והדביקו ב-GPT.</p></div>
+    <div class="story">
+      <div>
+        <div class="step on" data-step="0">
+          <span class="n">1</span>
+          <h3>מצלמים, מעלים, ושיקרא את התוכנית</h3>
+          <p class="why">הצעד שכולם מדלגים עליו. מה שהוא קורא לא נכון, הוא יבנה לא נכון. כאן מתקנים במשפט אחד. אחרי הבנייה, צריך לבנות הכול מחדש.</p>
+          <div class="prompt" data-copy><button class="copy">העתקה</button><div class="who"><i></i>לוחצים על ה-+ ליד תיבת הכתיבה, מצרפים את הצילום, ושולחים</div>הנה השרטוט של הדירה. לפני שבונים משהו, תקרא את התוכנית לעומק ותחזיר לי:
+1. רשימה של כל החדרים, עם המידות של כל חדר במטרים.
+2. איפה כל דלת וכל חלון, ולאיזה חדר כל דלת מובילה.
+3. המידות הכוללות של הדירה.
+4. כל דבר שלא ברור לך בשרטוט, או שנראה לך לא הגיוני.
+אל תנחש מידות: אם חסר משהו, תשאל אותי.
+אל תבנה עדיין. רק תקרא ותסכם, ואני אאשר.</div>
+          <div class="tip"><span>💡</span><span><b>טעות ברשימה?</b> כתבו לו בפשטות: "חדר השינה הוא 3.5 על 4, לא 3 על 4". רק אחרי שהכול נכון עוברים הלאה.</span></div>
+          <div class="inline-vis" data-vis="0"></div>
+        </div>
+        <div class="step" data-step="1">
+          <span class="n">2</span>
+          <h3>תבנה מזה דירה בתלת-ממד</h3>
+          <p class="why">עכשיו הוא בונה, לפי המידות שאישרתם: קירות, דלתות, חלונות ורהיטים בגודל אמיתי. בסוף הוא נותן קובץ אחד, שנפתח בכל דפדפן.</p>
+          <div class="prompt" data-copy><button class="copy">העתקה</button><div class="who"><i></i>שולחים באותה שיחה</div>מאשר. עכשיו תבנה מזה דירה בתלת-ממד, עם רהיטים בכל חדר:
+- קובץ HTML אחד, שעובד בלי שום התקנה ונפתח בדפדפן ובטלפון (עם three.js).
+- קירות, דלתות וחלונות בדיוק לפי המידות שסיכמנו. גובה תקרה 2.70 מטר, אם בשרטוט לא כתוב אחרת.
+- רהיטים מתאימים בכל חדר, בגודל אמיתי: ספה ושולחן בסלון, מיטה וארון בחדרי השינה, מטבח, כיסאות במרפסת.
+- חומרים נעימים ואור יום: פרקט, קירות בהירים, צל רך.
+- פתיחה במבט מלמעלה בלי תקרה, עם שם על כל חדר.
+- כפתור לכל חדר, שמכניס אותך אליו בגובה עיניים.
+בסוף תן לי את הקובץ להורדה.</div>
+          <div class="tip"><span>💡</span><span><b>לא צריך להבין את המילים באנגלית,</b> רק להעתיק. קיבלתם קוד ארוך בצ'אט ולא קובץ? כתבו לו: "תן לי את זה כקובץ להורדה". את הקובץ פותחים במחשב בלחיצה כפולה. לא נפתח? לחצן ימני ← פתיחה באמצעות ← Chrome.</span></div>
+          <div class="inline-vis" data-vis="1"></div>
+        </div>
+        <div class="step" data-step="2">
+          <span class="n">3</span>
+          <h3>סיור שמסתובבים בו בטלפון</h3>
+          <p class="why">מה שהופך את הדירה לכלי מכירה: סיור אוטומטי שעובר מחדר לחדר, אצבע כדי להסתכל מסביב, ומפה קטנה שמראה ללקוח איפה הוא עומד.</p>
+          <div class="prompt" data-copy><button class="copy">העתקה</button><div class="who"><i></i>שולחים באותה שיחה</div>עכשיו תהפוך את זה לסיור שאפשר לשלוח ללקוח:
+- כפתור &quot;סיור אוטומטי&quot; שעובר בתנועה רציפה ואיטית מחדר לחדר, רק דרך פתחי הדלתות, ולא נכנס בקירות או ברהיטים.
+- בטלפון: גרירה באצבע כדי להסתכל מסביב, וג&#x27;ויסטיק כדי ללכת.
+- מפה קטנה בפינה, עם נקודה שמראה איפה אתם בדירה.
+- כל הטקסטים בעברית.
+תשמור על הדירה בדיוק כמו שאישרנו, ותבדוק שהכול עובד גם בטלפון, במסך עומד.
+בסוף תן לי קובץ מעודכן להורדה.</div>
+          <div class="tip"><span>💡</span><span><b>בודקים במחשב, ואחרי שיש קישור גם בטלפון.</b> לוחצים "סיור אוטומטי" ורואים שהכול זורם, לפני ששולחים ללקוח.</span></div>
+          <div class="inline-vis" data-vis="2"></div>
+        </div>
+      </div>
+      <div class="stick" id="stick">
+        <div class="vis on" data-vis="0"><figure class="answer"><div class="who2"><i></i>התשובה שקיבלתי (קטע)</div><table><tr><th>חלל</th><th>מידות</th><th>שטח</th></tr><tr><td>סלון ומטבח</td><td>6.6 × 4.8 מ'</td><td>31.7 מ"ר</td></tr><tr><td>חדר שינה הורים</td><td>4.6 × 3.8 מ'</td><td>17.5 מ"ר</td></tr><tr><td>חדר שינה 2</td><td>4.2 × 3.4 מ'</td><td>14.3 מ"ר</td></tr><tr><td>חדר עבודה</td><td>4.6 × 2.0 מ'</td><td>9.2 מ"ר</td></tr><tr><td>חדר רחצה</td><td>2.6 × 2.4 מ'</td><td>6.2 מ"ר</td></tr><tr><td colspan='3' style='color:#8C8373'>…ועוד 5 חללים, 6 דלתות ו-7 חלונות</td></tr></table><div class='flag'>❓ "לא מסומן איזה מהפתחים הגדולים בסלון משמש דלת יציאה למרפסת."</div><figcaption>הוא מצא לבד גם את מה שלא ברור בשרטוט. עניתי לו, ורק אז עברתי לבנייה.</figcaption></figure></div>
+        <div class="vis" data-vis="1"><figure class="browser"><div class="bar"><i></i><i></i><i></i><span>dira-3d.html</span></div><img src="media/build.jpg" alt="הדירה בתלת-ממד במבט מלמעלה, עם שם על כל חדר"><figcaption>הרצתי את הפרומפט הזה בדיוק, ב-Codex</figcaption></figure></div>
+        <div class="vis" data-vis="2"><div class="phone"><div class="scr"><video src="media/tour.mp4" poster="media/tour.jpg" muted playsinline loop preload="metadata" data-play></video></div></div></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="link">
+    <div class="linkhead">
+      <div class="rv"><span class="eyebrow">קישור ללקוח</span><h2>מקובץ <mark>לקישור בוואטסאפ</mark></h2><p class="sub" style="margin-bottom:0">הלקוח לא צריך קובץ, הוא צריך קישור שנפתח בלחיצה. ככה מקבלים אותו, בחינם:</p></div>
+      <img class="rv d2" src="media/i_link.webp" alt="">
+    </div>
+    <div class="flow">
+      <div class="card rv d1"><span class="k">1</span><h3>תיקייה</h3><p>יוצרים במחשב תיקייה חדשה, ושמים בה את הקובץ מ-GPT.</p></div>
+      <div class="card rv d2"><span class="k">2</span><h3>שם הקובץ</h3><p>משנים את שם הקובץ ל-<span class="ltr">index.html</span>. בווינדוס הסיומת לפעמים מוסתרת: אם השם כבר נגמר ב-<span class="ltr">.html</span>, כותבים רק <span class="ltr">index</span>.</p></div>
+      <div class="card rv d3"><span class="k">3</span><h3>גוררים</h3><p>נכנסים ל-<a class="ltr" href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>, מתחברים, ומושכים לשם את כל התיקייה.</p></div>
+      <div class="card rv d4"><span class="k">4</span><h3>מעתיקים</h3><p>אחרי כמה שניות מופיע הקישור. מעתיקים אותו, וזהו.</p></div>
+    </div>
+    <div class="url rv"><span>🔗</span><span>הקישור נגמר ב-<span class="ltr">.netlify.app</span>, ונפתח בכל טלפון. שולחים אותו ללקוח, והוא בתוך הדירה. תיקנתם משהו? בעמוד האתר ב-Netlify גוררים את התיקייה המעודכנת, והקישור נשאר אותו קישור.</span></div>
+    <p class="note rv">כדאי לכתוב ללקוח ליד הקישור: "הדמיה להמחשה בלבד, לא תחליף לתוכנית האדריכלית".</p>
+  </section>
+
+  <section class="wrap" style="padding-top:20px">
+    <div class="bonus rv">
+      <img class="ic" src="media/i_phone.webp" alt="">
+      <div><span class="eyebrow">בונוס</span><h2 style="font-size:clamp(28px,3.4vw,40px)">סרטון לוואטסאפ ולסטורי</h2>
+        <p class="sub" style="margin-bottom:12px">רוצים גם סרטון קצר של הדירה? לא צריך עוד כלי. פותחים את הסיור בטלפון, מפעילים הקלטת מסך, ולוחצים "סיור אוטומטי".</p>
+        <div class="tip"><span>💡</span><span><b>הקלטת מסך:</b> באייפון, מחליקים מלמעלה מימין ולוחצים על כפתור ההקלטה. באנדרואיד, מחליקים פעמיים מלמעלה ובוחרים "הקלטת מסך". בסוף חותכים את ההתחלה והסוף.</span></div></div>
+      <div class="phone"><div class="scr"><video src="media/tour.mp4" poster="media/walk.jpg" muted playsinline loop preload="metadata" data-play></video></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="fixes">
+    <div class="rv"><span class="eyebrow">אם משהו יצא עקום</span><h2>שלושה תיקונים <mark>שקורים הכי הרבה</mark></h2><p class="sub">זה נורמלי שמשהו לא יושב בפעם הראשונה. מעתיקים את התיקון, ומחליפים את מה שבסוגריים המרובעים (כולל הסוגריים) בפרטים שלכם.</p></div>
+    <div class="fixes">
+      <div class="card fix tilt rv d1"><h3>חדר לא במקום</h3><p>חדר יצא קטן מדי, או בצד הלא נכון.</p><div class="prompt" data-copy><button class="copy">העתקה</button>[שם החדר] צריך להיות [4] על [3.5] מטר, וצמוד ל[סלון]. תתקן רק אותו, בלי לשנות שום דבר אחר בדירה.</div></div>
+      <div class="card fix tilt rv d2"><h3>הסיור עובר בקיר</h3><p>המצלמה חותכת דרך קיר או רהיט.</p><div class="prompt" data-copy><button class="copy">העתקה</button>בסיור האוטומטי המצלמה עוברת דרך קיר, בדרך מ[הסלון] ל[חדר השינה]. תעביר אותה רק דרך פתחי הדלתות, באמצע הפתח, בלי לגעת בקירות או ברהיטים.</div></div>
+      <div class="card fix tilt rv d3"><h3>בטלפון זה כבד</h3><p>הסיור נתקע או מגמגם בטלפון.</p><div class="prompt" data-copy><button class="copy">העתקה</button>בטלפון הסיור כבד ונתקע. תוריד את איכות הצללים והאור רק בטלפון, כדי שהתנועה תהיה חלקה. במחשב תשאיר את האיכות כמו שהיא.</div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="workshop">
+    <div class="workshop rv">
+      <div class="bg" role="img" aria-label="סלון בדירת פנטהאוז בשקיעה, עם מרפסת ונוף לים"></div>
+      <div class="inner">
+        <span class="soon">בקרוב</span>
+        <h2>רוצים לקחת את זה<br>לשלב הבא?</h2>
+        <p>להפוך את הסיור לסרטון נדל"ן ריאליסטי, שנראה כמו צילום אמיתי של דירה גמורה? את זה אני מלמד בסדנה שלי. השאירו פרטים, ותשמעו עליה ראשונים.</p>
+        <a class="btn" href="https://yuvalmoyal2.github.io/Yuvi.Ai-guides/waitlist/?src=tour" target="_blank" rel="noopener">אני רוצה לשמוע ראשון ←</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="bye">שמרו את המדריך, ושלחו אותו למי שעדיין מוכר דירות עם שרטוט בוואטסאפ.</p>
+  <p>איזו דירה בניתם? ספרו לי ב-<a class="ltr" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener">@yuvi.ai1</a></p>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pr=$('#progress'), tb=$('#topbar'), hero=$('.hero');
+  var onScroll=function(){var h=document.documentElement;pr.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+'%';tb.classList.toggle('solid',h.scrollTop>hero.offsetHeight-80)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var once=function(el,fn,th){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}})},{threshold:th||.3});o.observe(el)};
+  $$('.rv').forEach(function(el){once(el,function(t){t.classList.add('in')},.12)});
+
+  // numbers count up when seen
+  if(!reduce)$$('[data-count]').forEach(function(el){var n=+el.dataset.count;el.textContent='0';once(el,function(){var t0=performance.now();
+    (function f(t){var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)},.6)});
+
+  // hero: the model follows the pointer a little and sinks as you scroll
+  var model=$('#model'),mx=0,my=0;
+  if(!reduce){addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+    (function loop(){var s=Math.min(scrollY,900);model.style.translate=(mx*-18)+'px '+(my*-12+s*.12)+'px';model.style.rotate=(mx*2)+'deg';requestAnimationFrame(loop)})();}
+
+  // the window: Codex's tour loads on a click (a whole 3D flat); a loader covers it until it is ready; a phone opens it full screen
+  var poster=$('#poster');
+  poster.addEventListener('click',function(){
+    if(matchMedia('(max-width:700px)').matches){location.href='media/casa/index.html';return}
+    var view=$('#view'),ld=document.createElement('div');ld.className='loading';ld.innerHTML='<span>הדירה נטענת…</span>';
+    var f=document.createElement('iframe');f.src='media/casa/index.html';f.title='סיור תלת-ממדי בדירה לדוגמה';f.setAttribute('allow','fullscreen');
+    f.addEventListener('load',function(){setTimeout(function(){ld.style.opacity=0;setTimeout(function(){ld.remove();f.focus()},400)},1800)});
+    view.appendChild(f);view.appendChild(ld);poster.remove();
+  });
+
+  // the morph: drag from the plan to the home; it sweeps once by itself
+  var c=$('#cmp'),drag=false,set=function(p){c.style.setProperty('--x',Math.max(0,Math.min(100,p))+'%')};
+  var at=function(e){var r=c.getBoundingClientRect();set(100*(e.clientX-r.left)/r.width)};
+  c.addEventListener('pointerdown',function(e){drag=true;c.setPointerCapture(e.pointerId);at(e)});
+  c.addEventListener('pointermove',function(e){if(drag)at(e)});
+  c.addEventListener('pointerup',function(){drag=false});
+  once(c,function(){if(reduce)return;var t0=performance.now();(function sw(t){if(drag)return;var k=Math.min(1,(t-t0)/3200);set(50+44*Math.sin(k*Math.PI*2)*(1-k*.6));if(k<1)requestAnimationFrame(sw);else set(50)})(t0)},.5);
+
+  // the steps: the visual on the side follows the step you read (on phones each visual sits under its step)
+  var vis=$$('#stick .vis'),dots=$$('#stick .dots i'),steps=$$('.step');
+  if(matchMedia('(max-width:900px)').matches){vis.forEach(function(v,i){$('.inline-vis[data-vis="'+i+'"]').appendChild(v.firstElementChild)})}
+  var show=function(i){vis.forEach(function(v,j){v.classList.toggle('on',i===j)});dots.forEach(function(d,j){d.classList.toggle('on',i===j)});steps.forEach(function(s,j){s.classList.toggle('on',i===j)})};
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(+e.target.dataset.step)})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){so.observe(s)});
+
+  // cards lean toward the pointer
+  if(!reduce&&matchMedia('(hover:hover)').matches){$$('.tilt').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)'});
+    el.addEventListener('pointerleave',function(){el.style.transform=''})})}
+
+  // copy: the prompt text only
+  $$('[data-copy]').forEach(function(box){var b=box.querySelector('.copy');
+    b.addEventListener('click',function(){var t=[].filter.call(box.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim();
+      var done=function(){b.textContent='הועתק ✓';b.classList.add('ok');setTimeout(function(){b.textContent='העתקה';b.classList.remove('ok')},1800)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}})});
+
+  // videos play only while seen
+  $$('video[data-play]').forEach(function(v){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.3}).observe(v)});
+})();
+</script>
+</body>
+</html>
