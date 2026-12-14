@@ -54,6 +54,9 @@ main,header,footer{position:relative;z-index:1}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:36px 72px}
+.open-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:14px 20px;border-radius:16px;background:var(--turq);color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
+.open-bar b{background:var(--ink);color:var(--turq);border-radius:999px;padding:4px 14px}
+.open-bar:hover b,.open-bar:focus-visible b{background:var(--hl);color:var(--ink)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--soft);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 10px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 12px var(--hl);animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
@@ -191,11 +194,12 @@ footer{padding-block:34px 40px;color:var(--muted);font-size:14px;text-align:cent
   <a class="brand" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener"><img src="logo.png" alt="Yuvi.AI" width="40" height="40"><span>Yuvi.AI</span></a>
   <span class="pill">רשימת המתנה</span>
 </header>
+<div class="wrap"><a class="open-bar" href="https://yuvi-ai-course.pages.dev"><span>ההרשמה למחזור הראשון פתוחה · מתחילים ב-27.01</span><b>לפרטים ולהרשמה ←</b></a></div>
 
 <main>
   <div class="wrap hero">
     <div>
-      <span class="eyebrow"><i></i>הקורס נפתח בקרוב</span>
+      <span class="eyebrow"><i></i>ההרשמה למחזור הראשון פתוחה</span>
       <h1><span class="l">מפסיקים לנסות</span><span class="l go">ומתחילים ליצור</span></h1>
       <p class="sub"><b>שיטה אחת, מהרעיון ועד סרטון AI שאתם גאים בו.</b> פיצוח רעיון, עולם, דמויות ולוקיישנים, שוטים וזוויות מצלמה, הנפשה ועריכה.</p>
       <ul class="meta">
@@ -205,15 +209,15 @@ footer{padding-block:34px 40px;color:var(--muted);font-size:14px;text-align:cent
 
     <div class="card" id="join">
       <form id="waitlist-form" novalidate>
-        <h2>הנרשמים שומעים ראשונים</h2>
-        <p class="lead">השאירו מייל או טלפון, ואעדכן אתכם כשהקורס נפתח.</p>
+        <h2>עוד לא בטוחים?</h2>
+        <p class="lead">השאירו מייל או טלפון, ואעדכן אתכם על המחזור הבא ועל מדריכים חדשים.</p>
         <label for="email">מייל</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
         <div class="or">או</div>
         <label for="phone">טלפון</label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="050-0000000">
         <div class="trap" aria-hidden="true"><label for="website">אתר</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit">אני רוצה לשמוע ראשון ←</button>
+        <button class="btn" type="submit">עדכנו אותי ←</button>
         <p id="waitlist-msg" role="alert" hidden></p>
         <p class="fine">רק עדכונים על הקורס, בלי ספאם. אפשר לבקש להוריד את הפרטים בכל רגע.</p>
       </form>
@@ -249,7 +253,7 @@ footer{padding-block:34px 40px;color:var(--muted);font-size:14px;text-align:cent
 
       <div id="waitlist-done" hidden>
         <h2 class="done-h">תודה<span data-name-comma></span> ✓</h2>
-        <p class="lead">אעדכן אותך ראשון/ה כשהקורס נפתח. בינתיים, המדריכים החדשים עולים ב-<a class="ltr" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener" style="color:var(--turq)">@yuvi.ai1</a>.</p>
+        <p class="lead">אעדכן אותך על המחזור הבא. בינתיים, המדריכים החדשים עולים ב-<a class="ltr" href="https://www.instagram.com/yuvi.ai1/" target="_blank" rel="noopener" style="color:var(--turq)">@yuvi.ai1</a>.</p>
         <button class="btn line" type="button" data-share>שלחו לחבר שנתקע עם זה</button>
       </div>
     </div>
@@ -308,7 +312,7 @@ footer{padding-block:34px 40px;color:var(--muted);font-size:14px;text-align:cent
     <p class="kicker rv">שאלות</p>
     <h3 class="title rv">מה שכדאי לדעת</h3>
     <div class="faq">
-      <details class="rv"><summary>מתי הקורס נפתח?<i>+</i></summary><p>בקרוב. מי שברשימה שומע ראשון, לפני שזה מתפרסם בכל מקום אחר.</p></details>
+      <details class="rv"><summary>מתי הקורס נפתח?<i>+</i></summary><p>המחזור הראשון מתחיל ב-27.01.2027, וההרשמה פתוחה: <a href="https://yuvi-ai-course.pages.dev" style="color:var(--turq)">לפרטים ולהרשמה</a>.</p></details>
       <details class="rv"><summary>למי זה מתאים?<i>+</i></summary><p>למי שכבר מנסה ליצור עם AI ורוצה להפסיק לנחש: יוצרים, אנשי קריאייטיב, ואנשי מקצוע שרוצים את זה לעבודה שלהם.</p></details>
       <details class="rv"><summary>איך זה עובד?<i>+</i></summary><p>קורס בלייב, עם תרגול וביקורת על העבודות שלכם. כל הפרטים יישלחו קודם לנרשמים.</p></details>
     </div>
@@ -317,8 +321,8 @@ footer{padding-block:34px 40px;color:var(--muted);font-size:14px;text-align:cent
   <section class="wrap">
     <div class="close rv">
       <h3>מפסיקים לנסות ומתחילים ליצור</h3>
-      <p>הנרשמים שומעים ראשונים כשהקורס נפתח.</p>
-      <a class="btn" href="#join" data-to-form>להצטרף לרשימה ←</a>
+      <p>ההרשמה למחזור הראשון פתוחה. 4 מפגשים חיים בזום, מתחילים ב-27.01.</p>
+      <a class="btn" href="https://yuvi-ai-course.pages.dev">לפרטים ולהרשמה ←</a>
     </div>
   </section>
 </main>
